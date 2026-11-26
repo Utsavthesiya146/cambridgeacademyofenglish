@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ForeignLanguageCoursesPage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">
@@ -38,7 +38,7 @@ export default function ForeignLanguageCoursesPage() {
 
             <div className="mb-8">
               <img 
-                src="https://cambridgeacademyofenglish.com/storage/media/Foreign_Language_123.jpg" 
+                src="/images/courses/course-french.jpg" 
                 alt="Foreign Language classes in Bangalore" 
                 className="w-full h-auto rounded-lg shadow-md mb-8"
               />
@@ -80,35 +80,35 @@ export default function ForeignLanguageCoursesPage() {
                     </tr>
 
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/germanlanguageclasses" className="text-primary hover:text-accent">German Classes in Bangalore</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/courses/german-language" className="text-primary hover:text-accent">German Classes in Bangalore</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         Cambridge Academy of English Bangalore Provides a wide range of <strong>German Courses, German Language Course in Bangalore, German Language Course Near me, german classes in Bangalore</strong> for students of all ages from beginners’ level (A1) to advanced levels (C2)
                       </td>
                     </tr>
 
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/ChineseLanguage" className="text-primary hover:text-accent">Chinese Classes in Bangalore</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/courses/chinese-mandarin-language" className="text-primary hover:text-accent">Chinese Classes in Bangalore</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         Cambridge Academy of English Bangalore Provides a wide range of <strong>Chinese Courses, Chinese Language Classes, Chinese Language Courses</strong> for students of all ages from beginners’ level to advanced levels
                       </td>
                     </tr>
 
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/Japanese-language-in-bangalore" className="text-primary hover:text-accent">Japanese Classes in Bangalore</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/courses/japanese-language" className="text-primary hover:text-accent">Japanese Classes in Bangalore</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         Cambridge Academy of English Bangalore Provides a wide range of <strong>Japanese Courses, Japanese Learning Classes near me, Japanese Course Online, Chinese classes near me</strong> for students of all ages from beginners’ level (A1) to advanced levels (C2)
                       </td>
                     </tr>
 
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/Korean-Language" className="text-primary hover:text-accent">Korean Classes in Bangalore</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/contact" className="text-primary hover:text-accent">Korean Classes in Bangalore</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         Cambridge Academy of English Bangalore Provides a wide range of <strong>Korean Courses, Korean Language Courses, Korean Learning Classes Near Me</strong> for students of all ages from beginners’ level (A1) to superior levels (C2)
                       </td>
                     </tr>
 
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/Arabic-Language" className="text-primary hover:text-accent">Arabic Classes in Bangalore</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/courses/arabic-language" className="text-primary hover:text-accent">Arabic Classes in Bangalore</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         Cambridge Academy of English Bangalore Provides a wide range of <strong>Arabic courses, Arabic Classes, Arabic Language Courses, Arabic Language Classes near me</strong> for students of all ages from beginners to advanced levels
                       </td>

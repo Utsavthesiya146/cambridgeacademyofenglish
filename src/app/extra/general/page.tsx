@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export default function GeneralInformationPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -89,16 +91,14 @@ export default function GeneralInformationPage() {
   ];
 
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen pb-24">
-      <section className="relative py-24 bg-primary text-white mb-12">
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-6">General Information</h1>
-          <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto">
-            Important guidelines and information for students at Cambridge Academy of English.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden min-h-screen pb-24">
+      <PageHero
+        eyebrow="International students"
+        title="General Information"
+        intro="Important guidelines and information for students at Cambridge Academy of English."
+        crumbs={[{ label: "International students", href: "/extra" }, { label: "General Information" }]}
+        theme={CATEGORY_THEME["foreign-nationals"]}
+      />
 
       <div className="container-custom max-w-4xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 md:p-12">

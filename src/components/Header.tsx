@@ -1,745 +1,470 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { trackPhoneCall, trackCounsellingBooking, trackWhatsAppClick } from '@/lib/analytics';
+import { usePathname } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Icon from '@/components/Icon';
+import { SITE, MAIN_NAV, COURSE_NAV, whatsappLink, type NavLink } from '@/data/site';
+import { trackPhoneCall, trackWhatsAppClick } from '@/lib/analytics';
+import { openCounselling } from '@/lib/counselling';
 
-export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
-
+function useTranslateWidget() {
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const initTranslate = () => {
-      if (
-        typeof window !== 'undefined' &&
-        (window as any).google?.translate?.TranslateElement &&
-        !document.querySelector('.goog-te-combo')
-      ) {
+    const init = () => {
+      const w = window as any;
+      if (w.google?.translate?.TranslateElement && !document.querySelector('.goog-te-combo')) {
         try {
-          new (window as any).google.translate.TranslateElement(
-            { pageLanguage: 'en' },
-            'google_translate_element'
-          );
-        } catch (e) {
-          // ignore
+          new w.google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+        } catch {
+          /* widget unavailable */
         }
       }
     };
+    init();
+    const t = setTimeout(init, 1500);
+    return () => clearTimeout(t);
+  }, []);
+}
 
-    initTranslate();
-    const timer = setTimeout(initTranslate, 1200);
-    return () => clearTimeout(timer);
+export default function Header() {
+  const pathname = usePathname() || '/';
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useTranslateWidget();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const openCounsellingModal = () => {
-    trackCounsellingBooking('Header Navigation');
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('open-counselling-modal', {
-          detail: { course: 'General Enquiry / Free Counselling' },
-        })
-      );
-    }
-  };
+  // Close menus whenever the route changes.
+  useEffect(() => {
+    setOpen(null);
+    setDrawer(false);
+  }, [pathname]);
 
-  const handlePhoneClick = (num: string) => {
-    trackPhoneCall(num);
-  };
+  // Lock page scroll behind the mobile drawer.
+  useEffect(() => {
+    document.documentElement.style.overflow = drawer ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDrawer(false);
+        setOpen(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [drawer]);
 
-  const toggleMobileDropdown = (name: string) => {
-    setOpenMobileDropdown(openMobileDropdown === name ? null : name);
-  };
+  const enter = useCallback((key: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpen(key);
+  }, []);
+  const leave = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(null), 140);
+  }, []);
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
     <>
-      {/* 1. TOP ANNOUNCEMENT BAR */}
-      <div className="bg-[#0a192f] text-slate-300 text-[11px] py-1.5 hidden lg:block border-b border-white/10">
-        <div className="container-custom flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <div id="google_translate_element" className="flex items-center text-[11px] min-h-[24px]" />
-            <div className="flex items-center gap-2 border-l border-white/20 pl-4 text-[#d4af37] font-semibold tracking-wide">
-              <span>★</span>
-              <span>21 Years of Excellence in English Language Training</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2.5 text-slate-300">
-              <span className="text-[#d4af37] font-bold">Bangalore Admissions:</span>
-              <a
-                href="tel:08040943580"
-                onClick={() => handlePhoneClick('08040943580')}
-                className="hover:text-white transition-colors"
-              >
-                080-40943580
-              </a>
-              <span className="text-white/20">|</span>
-              <a
-                href="tel:8970506004"
-                onClick={() => handlePhoneClick('8970506004')}
-                className="hover:text-white transition-colors"
-              >
-                8970506004
-              </a>
-              <span className="text-white/20">|</span>
-              <a
-                href="tel:9620806004"
-                onClick={() => handlePhoneClick('9620806004')}
-                className="hover:text-white transition-colors"
-              >
-                9620806004
-              </a>
-            </div>
-
-            <Link
-              href="/admin/leads"
-              className="flex items-center gap-1.5 hover:text-[#d4af37] transition-colors font-medium bg-white/10 px-2.5 py-0.5 rounded-full text-[10px]"
+      {/* ───────────── Utility bar (desktop) ───────────── */}
+      <div className="hidden bg-brand-950 text-[12.5px] text-brand-100 lg:block">
+        <div className="container-custom flex h-10 items-center justify-between gap-6">
+          <div className="flex min-w-0 items-center gap-5">
+            <a
+              href={SITE.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 truncate transition-colors hover:text-white"
             >
-              🔒 Admin
-            </Link>
+              <Icon name="map-pin" className="h-3.5 w-3.5 shrink-0 text-gold-400" />
+              {SITE.address.line1}, Kammanahalli, Bangalore
+            </a>
+            <span className="h-3.5 w-px bg-white/15" />
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
+              <Icon name="clock" className="h-3.5 w-3.5 text-gold-400" />
+              Mon – Sat, 9 AM – 9 PM
+            </span>
+          </div>
+          <div className="flex items-center gap-5">
+            <div className="flex items-center gap-3 whitespace-nowrap">
+              <Icon name="phone" className="h-3.5 w-3.5 text-gold-400" />
+              {SITE.phones.map((p, i) => (
+                <span key={p.raw} className="flex items-center gap-3">
+                  {i > 0 && <span className="h-3 w-px bg-white/15" />}
+                  <a href={p.href} onClick={() => trackPhoneCall(p.raw)} className="transition-colors hover:text-white">
+                    {p.label}
+                  </a>
+                </span>
+              ))}
+            </div>
+            <span className="h-3.5 w-px bg-white/15" />
+            <div id="google_translate_element" className="flex min-h-6 items-center" />
           </div>
         </div>
       </div>
 
-      {/* 2. MAIN NAVBAR - ONE SINGLE LINE */}
+      {/* ───────────── Main header ───────────── */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 border-b border-slate-100 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm py-2'
-            : 'bg-white py-2.5'
+        className={`sticky top-0 z-50 transition-shadow duration-500 ease-(--ease-soft) ${
+          scrolled ? 'shadow-[0_12px_32px_-18px_rgb(20_28_73/0.45)]' : ''
         }`}
+        style={{
+          background: scrolled
+            ? 'linear-gradient(100deg, rgb(255 255 255 / 0.92) 0%, rgb(242 244 251 / 0.92) 55%, rgb(253 242 242 / 0.92) 100%)'
+            : 'linear-gradient(100deg, #ffffff 0%, #f2f4fb 55%, #fdf2f2 100%)',
+          backdropFilter: scrolled ? 'blur(18px) saturate(160%)' : undefined,
+          WebkitBackdropFilter: scrolled ? 'blur(18px) saturate(160%)' : undefined,
+        }}
       >
+        {/* Brand tri-colour rule (logo blue · crimson · gold) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[length:200%_100%] animate-gradient"
+          style={{ backgroundImage: 'linear-gradient(90deg, #2b3990, #4f6bed, #d2232a, #c9a45c, #2b3990)' }}
+        />
         <div className="container-custom">
-          <div className="flex justify-between items-center">
-            
-            {/* Logo Area: Official Logo Only without extra side text */}
-            <Link
-              href="/"
-              className="flex items-center group flex-shrink-0 mr-3 xl:mr-6"
-              aria-label="Cambridge Academy of English Home"
-            >
+          <div
+            className="flex h-[72px] items-center justify-between gap-4 lg:h-[80px]"
+          >
+            {/* Logo — shown exactly as supplied, on white, never cropped or recoloured */}
+            <Link href="/" aria-label={`${SITE.name} — Home`} className="flex shrink-0 items-center">
               <img
                 src="/images/logo.png"
-                alt="Cambridge Academy of English"
-                className="h-9 sm:h-10 lg:h-11 xl:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                alt={SITE.name}
+                width={879}
+                height={368}
+                className={`h-12 w-auto origin-left transition-transform duration-500 ease-(--ease-soft) will-change-transform lg:h-[58px] ${
+                  scrolled ? 'scale-[0.88]' : 'scale-100'
+                }`}
               />
             </Link>
 
-            {/* Desktop Navigation Menu: Single Horizontal Line */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 flex-nowrap whitespace-nowrap">
-              <Link
-                href="/"
-                className="px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[14px] font-semibold text-slate-700 hover:text-[#0a192f] transition-colors whitespace-nowrap"
+            {/* Desktop navigation */}
+            <nav aria-label="Main" className="hidden items-center xl:flex">
+              {MAIN_NAV.map((item) => {
+                const hasMenu = 'children' in item || 'mega' in item;
+                const active = isActive(item.href);
+                return (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => hasMenu && enter(item.label)}
+                    onMouseLeave={() => hasMenu && leave()}
+                  >
+                    <Link
+                      href={item.href}
+                      aria-expanded={hasMenu ? open === item.label : undefined}
+                      onFocus={() => hasMenu && enter(item.label)}
+                      className={`group relative flex h-11 items-center gap-1 rounded-full px-3.5 text-[14.5px] font-semibold transition-colors duration-300 ${
+                        active || open === item.label ? 'text-brand-700' : 'text-ink/80 hover:text-brand-700'
+                      }`}
+                    >
+                      {item.label}
+                      {hasMenu && (
+                        <Icon
+                          name="chevron-down"
+                          strokeWidth={2.25}
+                          className={`h-3.5 w-3.5 opacity-60 transition-transform duration-300 ${
+                            open === item.label ? 'rotate-180' : ''
+                          }`}
+                        />
+                      )}
+                      <span
+                        className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left rounded-full bg-crimson-600 transition-transform duration-500 ease-(--ease-out-expo) ${
+                          active ? 'scale-x-100' : 'scale-x-0'
+                        }`}
+                      />
+                    </Link>
+
+                    {'children' in item && (
+                      <Dropdown open={open === item.label} links={item.children as readonly NavLink[]} />
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Actions */}
+            <div className="flex items-center gap-2">
+              <a
+                href={SITE.phones[1].href}
+                onClick={() => trackPhoneCall(SITE.phones[1].raw)}
+                className="hidden h-11 items-center gap-2 rounded-full px-3 text-[14px] font-semibold text-brand-700 transition-colors hover:bg-brand-50 sm:flex xl:hidden 2xl:flex"
+                aria-label={`Call ${SITE.phones[1].label}`}
               >
-                Home
-              </Link>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-50 text-brand-600">
+                  <Icon name="phone" className="h-4 w-4" />
+                </span>
+                <span className="hidden 2xl:inline">{SITE.phones[1].label}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => openCounselling()}
+                className="btn-accent btn-sm hidden px-5 sm:inline-flex"
+              >
+                Free Counselling
+              </button>
+              <button
+                type="button"
+                onClick={() => setDrawer(true)}
+                className="grid h-11 w-11 place-items-center rounded-full text-white shadow-[0_8px_20px_-8px_rgb(43_57_144/0.7)] transition-transform duration-300 active:scale-95 xl:hidden"
+                style={{ background: 'linear-gradient(135deg, #2b3990, #4f6bed 55%, #d2232a)' }}
+                aria-label="Open menu"
+                aria-expanded={drawer}
+              >
+                <Icon name="menu" className="h-5 w-5" strokeWidth={2} />
+              </button>
+            </div>
+          </div>
+        </div>
 
-              {/* About Us Dropdown */}
-              <div className="relative group px-2 xl:px-2.5 py-1.5">
-                <Link
-                  href="/about"
-                  className="text-[13px] xl:text-[14px] font-semibold text-slate-700 group-hover:text-[#0a192f] transition-colors flex items-center gap-1 whitespace-nowrap"
-                >
-                  About Us
-                  <svg
-                    className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-[#0a192f]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </Link>
-
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white shadow-xl rounded-2xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 p-3 z-50">
-                  <Link
-                    href="/about"
-                    className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0a192f] hover:bg-slate-50 rounded-lg transition-colors"
-                  >
-                    Academy Overview &amp; 21 Years
-                  </Link>
-                  <Link
-                    href="/about/vision-mision"
-                    className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0a192f] hover:bg-slate-50 rounded-lg transition-colors"
-                  >
-                    Vision &amp; Mission
-                  </Link>
-                  <Link
-                    href="/about/values-of-cambridge"
-                    className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0a192f] hover:bg-slate-50 rounded-lg transition-colors"
-                  >
-                    Values of Cambridge
-                  </Link>
-                  <Link
-                    href="/#founder"
-                    className="block px-3 py-2 text-xs font-semibold text-slate-700 hover:text-[#0a192f] hover:bg-slate-50 rounded-lg transition-colors"
-                  >
-                    Founder Profile
-                  </Link>
-                </div>
+        {/* Courses mega menu */}
+        <div
+          onMouseEnter={() => enter('Courses')}
+          onMouseLeave={leave}
+          className={`absolute inset-x-0 top-full hidden xl:block ${open === 'Courses' ? '' : 'pointer-events-none'}`}
+        >
+          <div
+            className={`border-t border-line bg-white shadow-[0_30px_60px_-30px_rgb(20_28_73/0.35)] transition-[opacity,transform] duration-300 ease-(--ease-soft) ${
+              open === 'Courses' ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+            }`}
+          >
+            <div className="container-custom grid grid-cols-12 gap-8 py-8">
+              <div className="col-span-9 grid grid-cols-4 gap-x-8 gap-y-7">
+                {COURSE_NAV.map((g) => (
+                  <div key={g.title}>
+                    <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson-600">{g.title}</p>
+                    <ul className="space-y-0.5">
+                      {g.links.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            className="group flex items-center justify-between rounded-lg py-1.5 text-[14px] font-medium text-ink/80 transition-colors hover:text-brand-700"
+                          >
+                            <span className="transition-transform duration-300 group-hover:translate-x-1">{l.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-
-              {/* Courses Megamenu Dropdown */}
-              <div className="relative group px-2 xl:px-2.5 py-1.5">
-                <Link
-                  href="/courses"
-                  className="text-[13px] xl:text-[14px] font-semibold text-slate-700 group-hover:text-[#0a192f] transition-colors flex items-center gap-1 whitespace-nowrap"
-                >
-                  Courses
-                  <svg
-                    className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-[#0a192f]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </Link>
-
-                <div className="absolute top-full -left-48 w-[820px] bg-white shadow-2xl rounded-3xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-2 group-hover:translate-y-0 p-6 z-50 grid grid-cols-3 gap-6">
-                  {/* Column 1: Spoken & Exam Prep */}
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        Spoken English
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/spoken-english-online" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Spoken English Online
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/spoken-english-offline" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Spoken English Offline (Campus)
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100">
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        Exam Preparation
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/ielts-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            IELTS Preparation (Academic/General)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/pte-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            PTE Academic Preparation
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/oet-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            OET for Healthcare
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/celpip-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            CELPIP Preparation (Canada PR)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/toefl-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            TOEFL iBT Preparation
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/languagecert-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            LanguageCert International ESOL
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/cae-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            C1 Advanced (CAE)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/cpe-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            C2 Proficiency (CPE)
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Column 2: Adults & Foreign Nationals */}
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        English for Adults
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/general-english" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            General English Course
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/professional-english" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Professional Workplace English
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/business-communication" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Business Communication
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100">
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        Foreign Nationals
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/diploma-in-english-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Diploma in English Language
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/master-diploma-in-english-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Master Diploma in English Language
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100">
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        English for Teachers
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/teacher-training" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            TEFL / TESOL Teacher Training
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/tkt-preparation" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Cambridge TKT Preparation
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Column 3: Foreign Languages & Kids */}
-                  <div className="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                    <div>
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        Foreign Languages
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/german-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            🇩🇪 German (A1-B2)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/french-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            🇫🇷 French (DELF A1-B2)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/spanish-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            🇪🇸 Spanish (DELE A1-B2)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/chinese-mandarin-language" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            🇨🇳 Chinese Mandarin (HSK)
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-200">
-                      <p className="text-[11px] font-bold text-[#d4af37] uppercase tracking-wider mb-2">
-                        English for Kids
-                      </p>
-                      <ul className="space-y-1.5 text-xs text-slate-600">
-                        <li>
-                          <Link href="/courses/kids-academic-english" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            Kids Academic English
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/a2-key-for-schools" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            A2 Key for Schools (KET)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/b1-preliminary-for-schools" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            B1 Preliminary for Schools (PET)
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/courses/ket-for-schools" className="hover:text-[#0a192f] hover:font-bold block py-1">
-                            KET for Schools Info
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="pt-2">
-                      <Link
-                        href="/courses"
-                        className="text-[11px] font-bold text-[#0a192f] hover:text-[#d4af37] block text-center py-2 bg-white rounded-lg border border-slate-200 shadow-sm"
-                      >
-                        View Full Course Catalog →
+              <div className="col-span-3">
+                <div className="relative h-full overflow-hidden rounded-2xl bg-brand-900 p-6 text-white">
+                  <img
+                    src="/images/hero-classroom.jpg"
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover opacity-25"
+                  />
+                  <div className="relative flex h-full flex-col">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-300">Not sure where to start?</p>
+                    <p className="mt-2 text-xl font-bold leading-snug">Take the free 20-minute English level test.</p>
+                    <p className="mt-2 text-sm text-brand-100">Get your CEFR level and a course recommendation instantly.</p>
+                    <div className="mt-auto flex flex-col gap-2 pt-6">
+                      <Link href="/test" className="btn-gold btn-sm">
+                        Start the test <Icon name="arrow-right" className="h-4 w-4" />
+                      </Link>
+                      <Link href="/courses" className="btn-ghost-light btn-sm">
+                        View all courses
                       </Link>
                     </div>
                   </div>
                 </div>
               </div>
-
-              <Link
-                href="/our-trainers"
-                className="px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[14px] font-semibold text-slate-700 hover:text-[#0a192f] transition-colors whitespace-nowrap"
-              >
-                Our Trainers
-              </Link>
-
-              <Link
-                href="/success-stories"
-                className="px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[14px] font-semibold text-slate-700 hover:text-[#0a192f] transition-colors whitespace-nowrap"
-              >
-                Success Stories
-              </Link>
-
-              <Link
-                href="/testimonials"
-                className="px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[14px] font-semibold text-slate-700 hover:text-[#0a192f] transition-colors whitespace-nowrap"
-              >
-                Testimonials
-              </Link>
-
-              <Link
-                href="/contact"
-                className="px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-[14px] font-semibold text-slate-700 hover:text-[#0a192f] transition-colors whitespace-nowrap"
-              >
-                Contact Us
-              </Link>
-            </nav>
-
-            {/* Header Right Actions: Neatly Aligned on the Right */}
-            <div className="flex items-center gap-2 xl:gap-3 flex-shrink-0">
-              <button
-                onClick={openCounsellingModal}
-                className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 xl:py-2.5 bg-[#d4af37] hover:bg-[#b89628] text-[#0a192f] text-xs font-black rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
-              >
-                Enquire Now
-              </button>
-
-              {/* Mobile Hamburger Toggle */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 text-slate-700 hover:text-[#0a192f] focus:outline-none"
-                aria-label="Toggle mobile menu"
-              >
-                {isMobileMenuOpen ? (
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                ) : (
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
-                )}
-              </button>
             </div>
-
           </div>
         </div>
+      </header>
 
-        {/* 3. MOBILE NAVIGATION DRAWER */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-100 max-h-[85vh] overflow-y-auto px-4 py-6 shadow-2xl">
-            <div className="flex flex-col space-y-3">
-              <Link
-                href="/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                Home
-              </Link>
+      {/* ───────────── Mobile drawer ───────────── */}
+      <div
+        className={`fixed inset-0 z-[60] xl:hidden ${drawer ? '' : 'pointer-events-none'}`}
+        aria-hidden={!drawer}
+      >
+        <div
+          onClick={() => setDrawer(false)}
+          className={`absolute inset-0 bg-brand-950/50 backdrop-blur-sm transition-opacity duration-500 ${
+            drawer ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className={`absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-white shadow-2xl transition-transform duration-500 ease-(--ease-out-expo) ${
+            drawer ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-line px-5">
+            <img src="/images/logo.png" alt={SITE.name} className="h-11 w-auto" />
+            <button
+              type="button"
+              onClick={() => setDrawer(false)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line transition-colors hover:bg-brand-50"
+              aria-label="Close menu"
+            >
+              <Icon name="close" className="h-5 w-5" strokeWidth={2} />
+            </button>
+          </div>
 
-              <Link
-                href="/about"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                About Us
-              </Link>
-
-              {/* Courses Accordion */}
-              <div>
-                <button
-                  onClick={() => toggleMobileDropdown('courses')}
-                  className="w-full flex items-center justify-between px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-                >
-                  <span>Courses</span>
-                  <span className="text-slate-400">
-                    {openMobileDropdown === 'courses' ? '▲' : '▼'}
-                  </span>
-                </button>
-
-                {openMobileDropdown === 'courses' && (
-                  <div className="pl-4 pr-2 py-2 space-y-2 bg-slate-50 rounded-xl mt-1 text-xs">
-                    <p className="font-bold text-[#d4af37] uppercase text-[10px] tracking-wider pt-1">
-                      Spoken English
-                    </p>
-                    <Link
-                      href="/courses/spoken-english-online"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Spoken English Online
-                    </Link>
-                    <Link
-                      href="/courses/spoken-english-offline"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Spoken English Offline
-                    </Link>
-
-                    <p className="font-bold text-[#d4af37] uppercase text-[10px] tracking-wider pt-2">
-                      Exam Preparation
-                    </p>
-                    <Link
-                      href="/courses/ielts-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; IELTS Preparation
-                    </Link>
-                    <Link
-                      href="/courses/pte-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; PTE Academic Preparation
-                    </Link>
-                    <Link
-                      href="/courses/oet-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; OET for Healthcare
-                    </Link>
-                    <Link
-                      href="/courses/celpip-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; CELPIP (Canada PR)
-                    </Link>
-                    <Link
-                      href="/courses/toefl-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; TOEFL iBT Preparation
-                    </Link>
-                    <Link
-                      href="/courses/languagecert-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; LanguageCert ESOL
-                    </Link>
-                    <Link
-                      href="/courses/cae-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; C1 Advanced (CAE)
-                    </Link>
-                    <Link
-                      href="/courses/cpe-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; C2 Proficiency (CPE)
-                    </Link>
-
-                    <p className="font-bold text-[#d4af37] uppercase text-[10px] tracking-wider pt-2">
-                      Adults &amp; Corporate
-                    </p>
-                    <Link
-                      href="/courses/general-english"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; General English Course
-                    </Link>
-                    <Link
-                      href="/courses/professional-english"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Professional English
-                    </Link>
-                    <Link
-                      href="/courses/business-communication"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Business Communication
-                    </Link>
-
-                    <p className="font-bold text-[#d4af37] uppercase text-[10px] tracking-wider pt-2">
-                      Foreign Nationals &amp; Teachers
-                    </p>
-                    <Link
-                      href="/courses/diploma-in-english-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Diploma in English
-                    </Link>
-                    <Link
-                      href="/courses/master-diploma-in-english-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Master Diploma in English
-                    </Link>
-                    <Link
-                      href="/courses/teacher-training"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; TEFL Teacher Training
-                    </Link>
-                    <Link
-                      href="/courses/tkt-preparation"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Cambridge TKT Preparation
-                    </Link>
-
-                    <p className="font-bold text-[#d4af37] uppercase text-[10px] tracking-wider pt-2">
-                      Foreign Languages &amp; Kids
-                    </p>
-                    <Link
-                      href="/courses/german-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; German Language (A1-B2)
-                    </Link>
-                    <Link
-                      href="/courses/french-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; French Language (A1-B2)
-                    </Link>
-                    <Link
-                      href="/courses/spanish-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Spanish Language (A1-B2)
-                    </Link>
-                    <Link
-                      href="/courses/chinese-mandarin-language"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Chinese Mandarin
-                    </Link>
-                    <Link
-                      href="/courses/kids-academic-english"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; Kids Academic English
-                    </Link>
-                    <Link
-                      href="/courses/a2-key-for-schools"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-1 text-slate-700 hover:text-[#0a192f]"
-                    >
-                      &bull; A2 Key for Schools (KET)
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/our-trainers"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                Our Trainers
-              </Link>
-
-              <Link
-                href="/success-stories"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                Student Success Stories
-              </Link>
-
-              <Link
-                href="/testimonials"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                Testimonials
-              </Link>
-
-              <Link
-                href="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50 rounded-lg"
-              >
-                Contact Us
-              </Link>
-
-              <div className="pt-4 border-t border-slate-100 flex flex-col gap-2">
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    openCounsellingModal();
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+            {MAIN_NAV.map((item, i) => {
+              const sub: { title?: string; links: readonly NavLink[] }[] | null =
+                'children' in item
+                  ? [{ links: item.children as readonly NavLink[] }]
+                  : 'mega' in item
+                    ? COURSE_NAV.map((g) => ({ title: g.title, links: g.links }))
+                    : null;
+              const expanded = section === item.label;
+              return (
+                <div
+                  key={item.label}
+                  className="border-b border-line/70 last:border-0"
+                  style={{
+                    transition: 'opacity .5s var(--ease-out-expo), transform .5s var(--ease-out-expo)',
+                    transitionDelay: drawer ? `${80 + i * 35}ms` : '0ms',
+                    opacity: drawer ? 1 : 0,
+                    transform: drawer ? 'none' : 'translateX(16px)',
                   }}
-                  className="w-full py-3 bg-[#d4af37] text-[#0a192f] font-black rounded-xl text-xs uppercase tracking-wider text-center"
                 >
-                  Enquire Now / Free Counselling
-                </button>
-                <a
-                  href="https://wa.me/918970506004"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('Mobile Navigation Menu')}
-                  className="w-full py-3 bg-[#25D366] text-white font-bold rounded-xl text-xs text-center flex items-center justify-center gap-2"
-                >
-                  <span>💬</span> WhatsApp Admissions
-                </a>
-              </div>
+                  {sub ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setSection(expanded ? null : item.label)}
+                        aria-expanded={expanded}
+                        className="flex min-h-14 w-full items-center justify-between rounded-xl px-3 text-left text-[17px] font-semibold text-ink"
+                      >
+                        {item.label}
+                        <span
+                          className={`grid h-8 w-8 place-items-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-300 ${
+                            expanded ? 'rotate-45' : ''
+                          }`}
+                        >
+                          <Icon name="plus" className="h-4 w-4" strokeWidth={2.25} />
+                        </span>
+                      </button>
+                      <div
+                        className={`grid transition-[grid-template-rows] duration-500 ease-(--ease-out-expo) ${
+                          expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="space-y-4 px-3 pb-4">
+                            <Link href={item.href} className="text-sm font-semibold text-crimson-600">
+                              {'mega' in item ? 'View all courses →' : `${item.label} overview →`}
+                            </Link>
+                            {sub.map((g, gi) => (
+                              <div key={g.title || gi}>
+                                {g.title && (
+                                  <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{g.title}</p>
+                                )}
+                                <ul>
+                                  {g.links.map((l) => (
+                                    <li key={l.href}>
+                                      <Link
+                                        href={l.href}
+                                        className={`flex min-h-11 items-center rounded-lg px-2 -mx-2 text-[15px] font-medium transition-colors active:bg-brand-50 ${
+                                          pathname === l.href ? 'text-brand-700' : 'text-ink/80'
+                                        }`}
+                                      >
+                                        {l.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={`flex min-h-14 items-center rounded-xl px-3 text-[17px] font-semibold ${
+                        isActive(item.href) ? 'text-brand-700' : 'text-ink'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+
+          <div className="shrink-0 space-y-2.5 border-t border-line bg-paper p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <button
+              type="button"
+              onClick={() => {
+                setDrawer(false);
+                openCounselling('General Enquiry / Free Counselling', 'Mobile Menu');
+              }}
+              className="btn-accent w-full"
+            >
+              Book a free counselling session
+            </button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a href={SITE.phones[1].href} onClick={() => trackPhoneCall(SITE.phones[1].raw)} className="btn-outline">
+                <Icon name="phone" className="h-4 w-4" /> Call
+              </a>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('Mobile Menu')}
+                className="btn-whatsapp"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
+              </a>
             </div>
           </div>
-        )}
-      </header>
+        </aside>
+      </div>
     </>
+  );
+}
+
+function Dropdown({ open, links }: { open: boolean; links: readonly NavLink[] }) {
+  return (
+    <div
+      className={`absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 pt-3 ${open ? '' : 'pointer-events-none'}`}
+    >
+      <div
+        className={`rounded-2xl border border-line bg-white p-2 shadow-[0_24px_48px_-20px_rgb(20_28_73/0.35)] transition-[opacity,transform] duration-300 ease-(--ease-soft) ${
+          open ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-1.5 scale-[0.98] opacity-0'
+        }`}
+      >
+        {links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-brand-50"
+          >
+            <span>
+              <span className="block text-[14.5px] font-semibold text-ink group-hover:text-brand-700">{l.label}</span>
+              {l.note && <span className="mt-0.5 block text-[12.5px] text-muted">{l.note}</span>}
+            </span>
+            <Icon
+              name="arrow-right"
+              className="mt-1 h-4 w-4 shrink-0 -translate-x-1 text-brand-500 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+            />
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }

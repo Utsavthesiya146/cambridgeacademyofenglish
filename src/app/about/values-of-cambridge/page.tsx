@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export const metadata: Metadata = {
   title: "Values Of Cambridge | Cambridge Academy of English",
@@ -7,16 +9,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
-      <section className="relative py-24 bg-primary text-white">
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-6">Values of Cambridge</h1>
-          <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto">
-            The core principles that guide our teaching and institutional excellence.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden min-h-screen">
+      <PageHero
+        eyebrow="About the academy"
+        title="Values"
+        highlight="of Cambridge"
+        intro="The core principles that guide our teaching and institutional excellence."
+        crumbs={[{ label: "About", href: "/about" }, { label: "Values of Cambridge" }]}
+        theme={CATEGORY_THEME["spoken-english"]}
+      />
       
       <section className="py-24 container-custom">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">

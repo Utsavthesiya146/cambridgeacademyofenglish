@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { COURSES_DATA, CourseDetail } from '@/data/coursesData';
 import EnquiryForm from '@/components/EnquiryForm';
-import CallbackForm from '@/components/CallbackForm';
+import Icon, { type IconName } from '@/components/Icon';
+import { Faq } from '@/components/home/HomeClient';
+import { LineGrid, Rings, DotGrid, Waves, Laurel } from '@/components/Decor';
+import { SITE, CATEGORY_THEME, DEFAULT_THEME, themeGradient, whatsappLink, type Theme } from '@/data/site';
 import { CourseSchema, FAQSchema, BreadcrumbSchema } from '@/components/StructuredData';
 
 export async function generateStaticParams() {
@@ -72,16 +75,33 @@ export default async function CourseDetailPage({
     notFound();
   }
 
+  const theme = CATEGORY_THEME[course.category] ?? DEFAULT_THEME;
+  const grad = themeGradient(theme);
   const canonicalUrl = `https://cambridgeacademyofenglish.vercel.app/courses/${course.slug}`;
+  const related = Object.values(COURSES_DATA)
+    .filter((c) => c.category === course.category && c.slug !== course.slug && c.slug !== 'ket-for-schools')
+    .slice(0, 3);
+  const modeLabel =
+    course.mode === 'Both Online & Offline Available' ? 'Online & Classroom' : course.mode === 'Online Live' ? 'Live Online' : 'Classroom, Bangalore';
+
+  const facts: { icon: IconName; label: string; value: string }[] = [
+    { icon: 'monitor', label: 'Mode', value: modeLabel },
+    { icon: 'calendar', label: 'Duration', value: course.duration },
+    { icon: 'clock', label: 'Batches', value: course.batchTimings },
+  ];
+
+  const sections = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'who', label: 'Who it’s for' },
+    { id: 'learn', label: 'What you’ll learn' },
+    { id: 'curriculum', label: 'Curriculum' },
+    { id: 'method', label: 'How we teach' },
+    { id: 'faq', label: 'FAQ' },
+  ];
 
   return (
     <>
-      {/* Structured Data Schemas */}
-      <CourseSchema
-        name={course.title}
-        description={course.metaDescription}
-        url={canonicalUrl}
-      />
+      <CourseSchema name={course.title} description={course.metaDescription} url={canonicalUrl} />
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: 'https://cambridgeacademyofenglish.vercel.app' },
@@ -91,440 +111,293 @@ export default async function CourseDetailPage({
       />
       <FAQSchema items={course.faqs} />
 
-      <div className="overflow-hidden bg-slate-50 text-slate-800">
-        {/* 1. HERO SECTION - CLEAN & FOCUSED */}
-        <section className="relative min-h-[480px] lg:min-h-[520px] flex items-center bg-[#0a192f] text-white pt-28 pb-16 overflow-hidden">
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute inset-0 z-0 pointer-events-none">
-            <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-[#1e3a8a]/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#d4af37]/10 rounded-full blur-3xl"></div>
+      {/* ═════════════ HERO ═════════════ */}
+      <section
+        className="relative isolate overflow-hidden text-white"
+        style={{ background: `linear-gradient(120deg, #0d1333 0%, ${theme.ink} 50%, ${theme.from} 100%)` }}
+      >
+        <LineGrid className="inset-0 -z-10 h-full w-full text-white/[0.06]" id="course-grid" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full opacity-40 blur-3xl" style={{ background: theme.to }} />
+        <Rings className="-bottom-48 -left-40 -z-10 h-[32rem] w-[32rem] animate-spin-slow text-white/[0.07]" />
+
+        <div className="container-custom grid gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:items-center lg:pb-20">
+          <div className="lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="fade-in-up mb-7 flex flex-wrap items-center gap-1.5 text-[13px] text-white/65">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <Icon name="chevron-right" className="h-3.5 w-3.5 opacity-60" />
+              <Link href="/courses" className="hover:text-white">Courses</Link>
+              <Icon name="chevron-right" className="h-3.5 w-3.5 opacity-60" />
+              <span className="text-white/90">{course.shortTitle}</span>
+            </nav>
+            <p className="fade-in-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: theme.to }} />
+              {course.categoryName}
+            </p>
+            <h1 className="fade-in-up stagger-1 mt-5 text-[2.1rem] font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-5xl lg:text-[3.1rem]">
+              {course.title}
+            </h1>
+            <p className="fade-in-up stagger-2 mt-5 max-w-2xl text-[17px] leading-relaxed text-white/80 sm:text-lg">{course.tagline}</p>
+            <div className="fade-in-up stagger-3 mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#enrol" className="btn-gold px-7">
+                Enquire about this course <Icon name="arrow-right" className="h-4 w-4" />
+              </a>
+              <a
+                href={whatsappLink(`Hello, I would like details about the ${course.shortTitle} course (fees, batch timings).`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-light px-7"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" /> Ask on WhatsApp
+              </a>
+            </div>
           </div>
 
-          <div className="container-custom relative z-10 w-full">
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-300">
-              <Link href="/" className="hover:text-[#d4af37] transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <Link href="/courses" className="hover:text-[#d4af37] transition-colors">
-                Courses
-              </Link>
-              <span>/</span>
-              <span className="text-[#d4af37] font-semibold">{course.categoryName}</span>
-            </nav>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#d4af37] text-xs font-bold tracking-widest uppercase mb-4 backdrop-blur-md">
-                  <span>★</span>
-                  <span>{course.categoryName}</span>
-                  <span className="text-white/40">•</span>
-                  <span className="text-white font-medium">{course.mode}</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight mb-4 drop-shadow-md">
-                  {course.title}
-                </h1>
-
-                <p className="text-base sm:text-lg text-slate-200 font-light leading-relaxed mb-6 max-w-2xl">
-                  {course.tagline}
-                </p>
-
-                {/* Quick Highlights Pills */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8 text-xs font-semibold">
-                  <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Duration</p>
-                    <p className="text-white mt-0.5">{course.duration}</p>
-                  </div>
-                  <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Format</p>
-                    <p className="text-white mt-0.5">{course.mode}</p>
-                  </div>
-                  <div className="bg-white/10 border border-white/10 rounded-xl p-3 backdrop-blur-md col-span-2 sm:col-span-1">
-                    <p className="text-slate-400 text-[10px] uppercase font-bold">Experience</p>
-                    <p className="text-[#d4af37] mt-0.5 font-bold">21 Years of Excellence</p>
-                  </div>
-                </div>
-
-                {/* Primary CTAs */}
-                <div className="flex flex-wrap items-center gap-4">
-                  <a
-                    href="#enrolment-form"
-                    className="px-8 py-3.5 bg-[#d4af37] hover:bg-[#b89628] text-[#0a192f] font-bold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-sm"
-                  >
-                    Enquire Now &amp; Book Batch
-                  </a>
-                  <a
-                    href={`https://wa.me/918970506004?text=${encodeURIComponent(
-                      `Hello Cambridge Academy, I am interested in ${course.title}. Please share batch timings and details.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold rounded-full transition-all duration-300 shadow-lg hover:-translate-y-0.5 text-sm flex items-center gap-2"
-                  >
-                    <span>💬</span> WhatsApp Admissions
-                  </a>
-                </div>
+          <div className="relative lg:col-span-5" data-reveal="right">
+            <div className="relative rounded-[30px] p-1.5" style={{ background: `linear-gradient(140deg, ${theme.to}, rgb(255 255 255 / .15), #c9a45c)` }}>
+              <div className="overflow-hidden rounded-[26px] bg-brand-950">
+                <img src={course.heroImage} alt={course.title} className="aspect-[4/3] w-full object-cover" />
               </div>
-
-              {/* Right Side Visual Banner */}
-              <div className="lg:col-span-5 hidden lg:block">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 aspect-[4/3] group">
-                  <img
-                    src={course.heroImage}
-                    alt={course.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/90 via-transparent to-transparent"></div>
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <p className="text-xs uppercase tracking-widest text-[#d4af37] font-bold">
-                      Cambridge Academy of English
-                    </p>
-                    <p className="text-sm font-semibold mt-1">
-                      Bangalore Campus &bull; Certified Instructors
-                    </p>
-                  </div>
-                </div>
+            </div>
+            <div className="absolute -bottom-6 left-4 right-4 grid grid-cols-2 gap-2 rounded-2xl bg-white p-3 text-ink shadow-2xl sm:left-8 sm:right-auto sm:w-80">
+              <div className="rounded-xl px-3 py-2" style={{ background: theme.soft }}>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Mode</p>
+                <p className="text-sm font-bold" style={{ color: theme.ink }}>{modeLabel}</p>
+              </div>
+              <div className="rounded-xl px-3 py-2" style={{ background: theme.soft }}>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Duration</p>
+                <p className="text-sm font-bold" style={{ color: theme.ink }}>{course.duration.split('(')[0].trim()}</p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-1" style={{ background: `linear-gradient(90deg, ${theme.from}, ${theme.to}, #c9a45c)` }} />
+      </section>
 
-        {/* 2. MAIN CONTENT & SIDEBAR GRID */}
-        <section className="py-16 md:py-24">
-          <div className="container-custom">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-              {/* Left Column: Comprehensive Course Details */}
-              <div className="lg:col-span-7 space-y-16">
-                {/* Course Introduction */}
-                <div>
-                  <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                    Course Overview
-                  </span>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#0a192f] mt-1 mb-6">
-                    About {course.title}
-                  </h2>
-                  <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                    {course.intro}
-                  </p>
-                </div>
+      {/* ═════════════ IN-PAGE NAV ═════════════ */}
+      <div className="sticky top-[72px] z-30 lg:top-[80px] border-b border-line bg-white/90 backdrop-blur-xl">
+        <div className="container-custom">
+          <nav aria-label="On this page" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            {sections.map((s) => (
+              <a key={s.id} href={`#${s.id}`} className="flex min-h-12 shrink-0 items-center whitespace-nowrap px-3 text-[14px] font-semibold text-muted transition-colors hover:text-brand-700">
+                {s.label}
+              </a>
+            ))}
+            <a href="#enrol" className="ml-auto hidden min-h-12 shrink-0 items-center gap-1.5 px-3 text-[14px] font-bold sm:flex" style={{ color: theme.from }}>
+              Enquire <Icon name="arrow-right" className="h-4 w-4" />
+            </a>
+          </nav>
+        </div>
+      </div>
 
-                {/* Who Should Join? */}
-                <div className="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
-                  <h3 className="text-xl font-bold text-[#0a192f] mb-4 flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-full bg-blue-100 text-[#0a192f] flex items-center justify-center text-sm font-black">
-                      👥
+      {/* ═════════════ BODY ═════════════ */}
+      <section className="relative py-14 md:py-20">
+        <DotGrid className="right-0 top-0 h-96 w-72 text-brand-100" id="course-dots" />
+        <div className="container-custom relative grid gap-12 lg:grid-cols-12">
+          <div className="space-y-16 lg:col-span-8">
+            {/* Overview */}
+            <div id="overview" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="Overview" title={`About the ${course.shortTitle} course`} />
+              <p className="mt-5 text-[17px] leading-[1.75] text-ink/85">{course.intro}</p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {facts.map((f) => (
+                  <div key={f.label} className="card flex gap-3 p-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white" style={{ background: grad }}>
+                      <Icon name={f.icon} className="h-5 w-5" />
                     </span>
-                    Who Should Join This Course?
-                  </h3>
-                  <ul className="space-y-3">
-                    {course.whoShouldJoin.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-sm text-slate-700">
-                        <span className="text-emerald-500 font-bold text-base leading-none mt-0.5">✓</span>
-                        <span>{item}</span>
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">{f.label}</span>
+                      <span className="mt-0.5 block text-[14px] font-semibold leading-snug text-ink">{f.value}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Who */}
+            <div id="who" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="Who it’s for" title="This course is a good fit if you are…" />
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {course.whoShouldJoin.map((w, i) => (
+                  <li key={w} className="card card-hover flex gap-3.5 p-5" data-reveal data-reveal-delay={i * 60}>
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-white" style={{ background: grad }}>
+                      <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />
+                    </span>
+                    <span className="text-[15px] leading-relaxed text-ink/85">{w}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Learn */}
+            <div id="learn" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="Outcomes" title="What you’ll learn" />
+              <div className="mt-6 grid gap-5 md:grid-cols-2">
+                <div className="relative overflow-hidden rounded-2xl p-6 text-white" style={{ background: grad }}>
+                  <Waves className="inset-0 h-full w-full text-white/10" />
+                  <p className="relative text-[12px] font-bold uppercase tracking-[0.14em] text-white/80">Course objectives</p>
+                  <ul className="relative mt-4 space-y-3">
+                    {course.objectives.map((o) => (
+                      <li key={o} className="flex gap-3 text-[15px] leading-relaxed">
+                        <Icon name="sparkle" className="mt-1 h-4 w-4 shrink-0 text-gold-300" />
+                        {o}
                       </li>
                     ))}
                   </ul>
                 </div>
-
-                {/* Course Objectives */}
-                <div>
-                  <h3 className="text-xl font-bold text-[#0a192f] mb-4 flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-full bg-amber-100 text-[#d4af37] flex items-center justify-center text-sm font-black">
-                      🎯
-                    </span>
-                    Course Objectives
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {course.objectives.map((obj, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-sm hover:border-[#d4af37]/50 transition-colors"
-                      >
-                        <span className="text-xs font-bold text-[#d4af37] block mb-1">
-                          Objective 0{idx + 1}
-                        </span>
-                        <p className="text-sm text-slate-700 font-medium leading-snug">{obj}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* What Students Will Learn */}
-                <div className="bg-[#0a192f] text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none"></div>
-                  <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-full bg-[#d4af37] text-[#0a192f] flex items-center justify-center text-sm font-black">
-                      ⚡
-                    </span>
-                    What You Will Master
-                  </h3>
-                  <div className="grid grid-cols-1 gap-4">
-                    {course.whatYouLearn.map((skill, idx) => (
-                      <div key={idx} className="flex items-start gap-3.5 text-sm text-slate-200">
-                        <span className="w-5 h-5 rounded-full bg-white/10 text-[#d4af37] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
-                          ★
-                        </span>
-                        <span>{skill}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Curriculum / Modules */}
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div>
-                      <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                        Step-by-Step Learning
-                      </span>
-                      <h3 className="text-2xl font-extrabold text-[#0a192f] mt-1">
-                        Curriculum &amp; Training Modules
-                      </h3>
-                    </div>
-                    <span className="text-xs font-semibold text-slate-400 bg-white px-3 py-1.5 rounded-full border border-slate-200">
-                      {course.curriculum.length} Core Modules
-                    </span>
-                  </div>
-
-                  <div className="space-y-4">
-                    {course.curriculum.map((mod, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow"
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                              Phase {idx + 1}
-                            </span>
-                            <h4 className="text-lg font-bold text-[#0a192f] mt-0.5">
-                              {mod.title}
-                            </h4>
-                            <p className="text-xs text-slate-500 mt-1 mb-4">
-                              {mod.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="pt-3 border-t border-slate-100">
-                          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                            Key Topics Covered:
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {mod.topics.map((t, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="px-3 py-1 bg-slate-50 text-slate-700 text-xs font-medium rounded-lg border border-slate-200/60"
-                              >
-                                &bull; {t}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Training Methodology */}
-                <div className="bg-slate-100/70 p-8 rounded-3xl border border-slate-200">
-                  <h3 className="text-xl font-bold text-[#0a192f] mb-3 flex items-center gap-2">
-                    <span>🔬</span> Cambridge Communicative Methodology
-                  </h3>
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    {course.methodology}
+                <div className="card p-6">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: theme.from }}>
+                    Skills covered
                   </p>
-                </div>
-
-                {/* Trainer Information & Qualifications */}
-                <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
-                  <div className="w-20 h-20 rounded-2xl bg-[#0a192f] text-[#d4af37] flex items-center justify-center text-3xl font-black flex-shrink-0 shadow-lg">
-                    🎓
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#d4af37]">
-                      World-Class Faculty
-                    </span>
-                    <h4 className="text-lg font-bold text-[#0a192f] mt-0.5 mb-2">
-                      Experienced &amp; Certified Trainers
-                    </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {course.trainerInfo}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Frequently Asked Questions */}
-                <div>
-                  <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                    Got Questions?
-                  </span>
-                  <h3 className="text-2xl font-extrabold text-[#0a192f] mt-1 mb-6">
-                    Frequently Asked Questions
-                  </h3>
-
-                  <div className="space-y-4">
-                    {course.faqs.map((faq, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"
-                      >
-                        <h4 className="text-base font-bold text-[#0a192f] mb-2 flex items-start gap-2">
-                          <span className="text-[#d4af37] font-black">Q.</span>
-                          <span>{faq.question}</span>
-                        </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pl-6">
-                          {faq.answer}
-                        </p>
-                      </div>
+                  <ul className="mt-4 space-y-3">
+                    {course.whatYouLearn.map((o) => (
+                      <li key={o} className="flex gap-3 text-[15px] leading-relaxed text-ink/85">
+                        <Icon name="check" className="mt-1 h-4 w-4 shrink-0" strokeWidth={2.5} />
+                        {o}
+                      </li>
                     ))}
-                  </div>
-                </div>
-
-                {/* Testimonials (if available) */}
-                {course.testimonials && course.testimonials.length > 0 && (
-                  <div>
-                    <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                      Student Feedback
-                    </span>
-                    <h3 className="text-2xl font-extrabold text-[#0a192f] mt-1 mb-6">
-                      What Our Students Say
-                    </h3>
-
-                    <div className="grid grid-cols-1 gap-4">
-                      {course.testimonials.map((t, idx) => (
-                        <div
-                          key={idx}
-                          className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative"
-                        >
-                          <div className="flex items-center gap-1 text-amber-400 text-sm mb-3">
-                            {'★'.repeat(t.rating)}
-                          </div>
-                          <p className="text-slate-700 text-sm italic leading-relaxed mb-4">
-                            &ldquo;{t.comment}&rdquo;
-                          </p>
-                          <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                            <div>
-                              <p className="font-bold text-xs text-[#0a192f]">{t.name}</p>
-                              <p className="text-[10px] text-slate-400">{t.location}</p>
-                            </div>
-                            <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                              Verified Student
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Right Column: Sticky Enquiry Card & Instant Callback */}
-              <div className="lg:col-span-5 space-y-8">
-                <div id="enrolment-form" className="sticky top-28 space-y-6">
-                  {/* Dedicated Course Enquiry Form */}
-                  <EnquiryForm
-                    initialCourse={course.title}
-                    source={`Landing Page: ${course.slug}`}
-                    compact={false}
-                  />
-
-                  {/* Instant Callback Form */}
-                  <CallbackForm initialCourse={course.title} />
-
-                  {/* Campus Address & Fast Contact Card */}
-                  <div className="bg-[#0a192f] text-white p-6 rounded-2xl shadow-xl">
-                    <p className="text-xs uppercase tracking-widest text-[#d4af37] font-bold mb-2">
-                      Need Direct Assistance?
-                    </p>
-                    <h4 className="text-base font-bold text-white mb-4">
-                      Talk with our Academic Director
-                    </h4>
-                    <div className="space-y-3 text-xs text-slate-300">
-                      <p className="flex items-center gap-2">
-                        <span>📍</span> No 87, 2nd Floor, Nehru Road, Kammanahalli, Bangalore - 560084
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <span>📞</span>
-                        <a href="tel:08040943580" className="hover:text-white font-semibold">080-40943580</a> |{' '}
-                        <a href="tel:8970506004" className="hover:text-white font-semibold">8970506004</a>
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <span>⏰</span> Mon - Sat: 9:00 AM – 9:00 PM | Sun: By Appointment
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
-                      <a
-                        href="https://maps.google.com/?q=Cambridge+Academy+of+English+Kammanahalli+Bangalore"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[#d4af37] hover:underline font-semibold"
-                      >
-                        Get Campus Directions →
-                      </a>
-                      <span className="text-[10px] text-slate-400">21 Yrs of Trust</span>
-                    </div>
-                  </div>
+                  </ul>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 3. EXPLORE OTHER COURSES STRIP */}
-        <section className="py-16 bg-white border-t border-slate-200">
-          <div className="container-custom">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8">
-              <div>
-                <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
-                  Browse Catalog
-                </span>
-                <h3 className="text-2xl font-bold text-[#0a192f] mt-1">
-                  Explore Related Programmes
-                </h3>
+            {/* Curriculum */}
+            <div id="curriculum" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="Curriculum" title="Course structure, module by module" />
+              <ol className="relative mt-8 space-y-5 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-line">
+                {course.curriculum.map((m, i) => (
+                  <li key={m.title} className="relative flex gap-5" data-reveal data-reveal-delay={i * 70}>
+                    <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-lg ring-4 ring-paper" style={{ background: grad }}>
+                      {i + 1}
+                    </span>
+                    <div className="card card-hover flex-1 p-5 sm:p-6">
+                      <h3 className="text-[17px] font-bold text-ink">{m.title}</h3>
+                      <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{m.description}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {m.topics.map((t) => (
+                          <span key={t} className="rounded-full px-3 py-1 text-[12.5px] font-semibold" style={{ background: theme.soft, color: theme.ink }}>
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Method */}
+            <div id="method" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="How we teach" title="Methodology & trainers" />
+              <div className="mt-6 grid gap-5 md:grid-cols-5">
+                <div className="card p-6 md:col-span-3">
+                  <p className="text-[15.5px] leading-[1.75] text-ink/85">{course.methodology}</p>
+                  <div className="mt-5 flex gap-3 rounded-xl p-4" style={{ background: theme.soft }}>
+                    <Icon name="graduation" className="mt-0.5 h-5 w-5 shrink-0" />
+                    <p className="text-[14.5px] leading-relaxed" style={{ color: theme.ink }}>{course.trainerInfo}</p>
+                  </div>
+                </div>
+                <div className="relative overflow-hidden rounded-2xl bg-brand-950 p-6 text-white md:col-span-2">
+                  <Laurel className="absolute -bottom-6 -right-4 h-44 w-auto text-gold-400/15" flip />
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-gold-300">Included</p>
+                  <ul className="relative mt-4 space-y-3">
+                    {course.benefits.map((b) => (
+                      <li key={b} className="flex gap-3 text-[14.5px] leading-relaxed text-white/90">
+                        <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-gold-300" strokeWidth={2.5} />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <Link
-                href="/courses"
-                className="mt-4 sm:mt-0 text-xs font-bold text-[#0a192f] hover:text-[#d4af37] transition-colors"
-              >
-                View All Courses →
+            </div>
+
+            {/* FAQ */}
+            <div id="faq" className="scroll-mt-40" data-reveal>
+              <SectionTitle theme={theme} eyebrow="FAQ" title={`Questions about ${course.shortTitle}`} />
+              <div className="mt-6">
+                <Faq items={course.faqs} />
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <aside id="enrol" className="scroll-mt-36 lg:col-span-4">
+            <div className="space-y-5 lg:sticky lg:top-36">
+              <div className="relative overflow-hidden rounded-[26px] border border-line bg-white p-6 shadow-(--shadow-lift) sm:p-7">
+                <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: grad }} />
+                <EnquiryForm initialCourse={course.title} source={`Landing Page: ${course.slug}`} compact />
+              </div>
+              <div className="relative overflow-hidden rounded-[22px] p-6 text-white" style={{ background: grad }}>
+                <Rings className="-right-16 -top-16 h-56 w-56 text-white/15" />
+                <p className="relative text-[12px] font-bold uppercase tracking-[0.14em] text-white/80">Talk to admissions</p>
+                <div className="relative mt-3 space-y-2">
+                  {SITE.phones.slice(0, 2).map((p) => (
+                    <a key={p.raw} href={p.href} className="flex items-center gap-2.5 text-[17px] font-bold">
+                      <Icon name="phone" className="h-4 w-4" /> {p.label}
+                    </a>
+                  ))}
+                </div>
+                <p className="relative mt-4 flex gap-2 text-[13.5px] text-white/85">
+                  <Icon name="map-pin" className="mt-0.5 h-4 w-4 shrink-0" />
+                  {SITE.address.line1}, {SITE.address.line2}
+                </p>
+                <p className="relative mt-2 flex gap-2 text-[13.5px] text-white/85">
+                  <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0" />
+                  Mon – Sat, 9 AM – 9 PM
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ═════════════ RELATED ═════════════ */}
+      {related.length > 0 && (
+        <section className="relative py-16 md:py-20">
+          <div className="container-custom">
+            <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end" data-reveal>
+              <div>
+                <p className="eyebrow">More in {course.categoryName}</p>
+                <h2 className="mt-3 text-3xl font-bold text-ink">Related courses</h2>
+              </div>
+              <Link href="/courses" className="link-underline text-sm font-semibold text-brand-700">
+                All courses →
               </Link>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {Object.values(COURSES_DATA)
-                .filter((c) => c.slug !== course.slug)
-                .slice(0, 4)
-                .map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/courses/${rel.slug}`}
-                    className="group bg-slate-50 hover:bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#d4af37] transition-all hover:shadow-lg flex flex-col justify-between"
-                  >
-                    <div>
-                      <span className="text-[10px] font-bold text-[#d4af37] uppercase tracking-wider block mb-1">
-                        {rel.categoryName}
-                      </span>
-                      <h4 className="text-sm font-bold text-[#0a192f] group-hover:text-[#d4af37] transition-colors line-clamp-2">
-                        {rel.shortTitle}
-                      </h4>
-                      <p className="text-xs text-slate-500 mt-2 line-clamp-2 font-normal">
-                        {rel.tagline}
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#0a192f]">
-                      <span>{rel.mode}</span>
-                      <span className="group-hover:translate-x-1 transition-transform">→</span>
-                    </div>
-                  </Link>
-                ))}
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((c, i) => (
+                <Link key={c.slug} href={`/courses/${c.slug}`} className="card card-hover group overflow-hidden" data-reveal data-reveal-delay={i * 80}>
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <img src={c.heroImage} alt={c.shortTitle} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-105" />
+                    <div className="absolute inset-x-0 bottom-0 h-1" style={{ background: grad }} />
+                  </div>
+                  <div className="flex items-center justify-between gap-4 p-5">
+                    <span>
+                      <span className="block text-[16.5px] font-bold text-ink group-hover:text-brand-700">{c.shortTitle}</span>
+                      <span className="mt-1 block text-[13px] text-muted">{c.duration.split('(')[0].trim()}</span>
+                    </span>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white transition-transform duration-500 group-hover:rotate-45" style={{ background: grad }}>
+                      <Icon name="arrow-up-right" className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
-      </div>
+      )}
     </>
+  );
+}
+
+function SectionTitle({ theme, eyebrow, title }: { theme: Theme; eyebrow: string; title: string }) {
+  return (
+    <div>
+      <p className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.18em]" style={{ color: theme.from }}>
+        <span className="h-px w-6" style={{ background: theme.to }} />
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 text-[1.65rem] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{title}</h2>
+    </div>
   );
 }

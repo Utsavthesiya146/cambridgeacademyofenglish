@@ -1,23 +1,22 @@
 import CertificateVerifier from '@/components/CertificateVerifier';
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export default function CertificatePage() {
   return (
     <div className="overflow-hidden">
       {/* Hero - Clean & Focused */}
-      <section className="relative min-h-[420px] flex items-center justify-center bg-[#0a192f] text-white">
-        <div className="absolute inset-0 bg-radial-gradient opacity-20 pointer-events-none"></div>
-        <div className="container-custom relative z-20 pt-20 pb-16 md:pb-0 text-center fade-in-up">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-2xl">
-            Verify Your Certificate
-          </h1>
-          <p className="text-xl text-slate-300 font-light drop-shadow-md max-w-2xl mx-auto">
-            Authenticity and excellence guaranteed. Enter your unique certificate ID below to verify your Cambridge Academy of English credentials.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Certificate verification"
+        title="Verify"
+        highlight="Your Certificate"
+        intro="Authenticity and excellence guaranteed. Enter your unique certificate ID below to verify your Cambridge Academy of English credentials."
+        crumbs={[{ label: "Verify Your Certificate" }]}
+        theme={CATEGORY_THEME["english-adults"]}
+      />
 
       {/* Verification Form */}
-      <section className="py-24 bg-slate-50 relative -mt-8 md:-mt-20 z-30">
+      <section className="py-24 relative -mt-8 md:-mt-20 z-30">
         <div className="container-custom max-w-3xl">
           <div className="glass-card bg-white p-6 md:p-14 shadow-2xl fade-in-up stagger-1">
             <div className="text-center mb-10">
@@ -40,10 +39,10 @@ export default function CertificatePage() {
 
             {/* Authentic Diploma Sample Showcase */}
             <div className="mt-10 pt-8 border-t border-slate-200 text-left">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#d4af37] bg-[#0a192f] px-3 py-1 rounded-full text-white inline-block mb-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#c9a45c] bg-[#141c49] px-3 py-1 rounded-full text-white inline-block mb-3">
                 Institutional Authenticity
               </span>
-              <h3 className="text-lg font-bold text-[#0a192f] mb-2">
+              <h3 className="text-lg font-bold text-[#141c49] mb-2">
                 Official Cambridge Academy of English Diploma Sample
               </h3>
               <p className="text-xs text-slate-500 mb-4 leading-relaxed">

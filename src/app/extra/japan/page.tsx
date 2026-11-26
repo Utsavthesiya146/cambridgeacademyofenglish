@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export const metadata: Metadata = {
   title: "Japan | Cambridge Academy of English",
@@ -9,16 +11,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
-      <section className="relative py-24 bg-primary text-white">
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-6">Welcome Students from Japan</h1>
-          <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto">
-            Cambridge Academy of English is proud to welcome students from all over the world.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden min-h-screen">
+      <PageHero
+        eyebrow="International students"
+        title="Welcome Students"
+        highlight="from Japan"
+        intro="Cambridge Academy of English is proud to welcome students from all over the world."
+        crumbs={[{ label: "International students", href: "/extra" }, { label: "Welcome Students from Japan" }]}
+        theme={CATEGORY_THEME["foreign-nationals"]}
+      />
       
       <section className="py-24 container-custom">
         <div className="flex flex-col lg:flex-row gap-10">

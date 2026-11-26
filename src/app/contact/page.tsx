@@ -1,188 +1,116 @@
-'use client';
-
+import type { Metadata } from 'next';
 import EnquiryForm from '@/components/EnquiryForm';
-import CallbackForm from '@/components/CallbackForm';
+import PageHero from '@/components/PageHero';
+import LocationCard from '@/components/LocationCard';
+import Icon, { type IconName } from '@/components/Icon';
+import { Rings } from '@/components/Decor';
+import { CATEGORY_THEME, SITE, whatsappLink, themeGradient } from '@/data/site';
+
+export const metadata: Metadata = {
+  title: 'Contact Us | Cambridge Academy of English, Kammanahalli, Bangalore',
+  description:
+    'Visit Cambridge Academy of English at No 87, Nehru Road, Kammanahalli, Bangalore. Call 080-40943580 / 8970506004, WhatsApp or email us to book a free counselling session.',
+  alternates: { canonical: 'https://cambridgeacademyofenglish.vercel.app/contact' },
+};
+
+const CHANNELS: { icon: IconName; title: string; lines: { text: string; href?: string }[]; theme: string }[] = [
+  {
+    icon: 'phone',
+    title: 'Call admissions',
+    lines: SITE.phones.map((p) => ({ text: p.label, href: p.href })),
+    theme: 'exam-preparation',
+  },
+  {
+    icon: 'whatsapp',
+    title: 'WhatsApp',
+    lines: [{ text: 'Chat for fees, batches & brochures', href: whatsappLink() }, { text: SITE.phones[1].label }],
+    theme: 'kids-english',
+  },
+  {
+    icon: 'mail',
+    title: 'Email',
+    lines: [{ text: SITE.email, href: `mailto:${SITE.email}` }, { text: 'We reply within one working day' }],
+    theme: 'spoken-english',
+  },
+  {
+    icon: 'clock',
+    title: 'Opening hours',
+    lines: SITE.hours.map((h) => ({ text: `${h.days}: ${h.time}` })),
+    theme: 'english-adults',
+  },
+];
 
 export default function ContactPage() {
+  const theme = CATEGORY_THEME['exam-preparation'];
   return (
-    <div className="bg-slate-50 min-h-screen pb-24">
-      {/* 1. HERO HEADER */}
-      <section className="bg-[#0a192f] pt-32 pb-20 text-center relative overflow-hidden text-white">
-        <div className="container-custom relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#d4af37] text-xs font-bold tracking-widest uppercase mb-4 backdrop-blur-md">
-            <span>📍</span> Kammanahalli Campus, Bangalore
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black mb-4 tracking-tight">
-            Contact Cambridge Academy of English
-          </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Visit our Bangalore campus, call our admissions helpline, or request a callback from our senior academic counsellors.
-          </p>
+    <div className="pb-20">
+      <PageHero
+        eyebrow="Contact"
+        title="Let’s talk about"
+        highlight="your goals."
+        intro="Visit our Kammanahalli campus, call or WhatsApp our admissions team, or send an enquiry and we’ll call you back."
+        crumbs={[{ label: 'Contact' }]}
+        theme={theme}
+      />
+
+      {/* Channels */}
+      <section className="relative z-10 -mt-10">
+        <div className="container-custom grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CHANNELS.map((c, i) => {
+            const t = CATEGORY_THEME[c.theme];
+            return (
+              <div key={c.title} className="card card-hover relative overflow-hidden p-6" data-reveal data-reveal-delay={i * 80}>
+                <div className="absolute inset-x-0 top-0 h-1" style={{ background: themeGradient(t, 90) }} />
+                <span className="grid h-11 w-11 place-items-center rounded-xl text-white" style={{ background: themeGradient(t) }}>
+                  <Icon name={c.icon} className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-[16.5px] font-bold text-ink">{c.title}</h2>
+                <ul className="mt-2 space-y-1 text-[14.5px] text-muted">
+                  {c.lines.map((l) => (
+                    <li key={l.text}>
+                      {l.href ? (
+                        <a
+                          href={l.href}
+                          {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          className="break-words font-semibold text-ink transition-colors hover:text-brand-700"
+                        >
+                          {l.text}
+                        </a>
+                      ) : (
+                        l.text
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 2. CONTACT DETAILS & FORMS GRID */}
-      <section className="container-custom py-12 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Column: Campus Information & Instant Callback (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl space-y-6">
-              <h2 className="text-2xl font-extrabold text-[#0a192f]">
-                Campus &amp; Helpline
-              </h2>
-              <div className="w-12 h-1 bg-[#d4af37] rounded-full"></div>
-
-              <div className="space-y-6 text-sm text-slate-700">
-                {/* Address */}
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-100 text-[#0a192f] flex items-center justify-center text-xl flex-shrink-0">
-                    📍
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0a192f] text-sm uppercase tracking-wider mb-1">
-                      Campus Address
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      No 87, 2nd Floor, Nehru Road,<br />
-                      Kammanahalli, Bangalore, Karnataka - 560084, India
-                    </p>
-                    <a
-                      href="https://maps.google.com/?q=Cambridge+Academy+of+English+Kammanahalli+Bangalore"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block mt-2 text-xs font-bold text-[#d4af37] hover:underline"
-                    >
-                      Open in Google Maps &amp; Get Directions →
-                    </a>
-                  </div>
-                </div>
-
-                {/* Telephones */}
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl flex-shrink-0">
-                    📞
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0a192f] text-sm uppercase tracking-wider mb-1">
-                      Official Phone Numbers
-                    </h3>
-                    <div className="text-xs text-slate-600 space-y-1">
-                      <p>
-                        Landline:{' '}
-                        <a href="tel:08040943580" className="font-bold text-slate-800 hover:text-[#0a192f]">
-                          080-40943580
-                        </a>
-                      </p>
-                      <p>
-                        Admissions Mobile:{' '}
-                        <a href="tel:8970506004" className="font-bold text-slate-800 hover:text-[#0a192f]">
-                          8970506004
-                        </a>
-                      </p>
-                      <p>
-                        Helpline:{' '}
-                        <a href="tel:9620806004" className="font-bold text-slate-800 hover:text-[#0a192f]">
-                          9620806004
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* WhatsApp */}
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0">
-                    💬
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0a192f] text-sm uppercase tracking-wider mb-1">
-                      WhatsApp Admissions
-                    </h3>
-                    <p className="text-xs text-slate-600 mb-1">
-                      Fast-track your enquiry with instant batch dates &amp; syllabus brochures.
-                    </p>
-                    <a
-                      href="https://wa.me/918970506004?text=Hello%20Cambridge%20Academy%2C%20I%20would%20like%20to%20enquire%20about%20course%20details."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:underline"
-                    >
-                      Chat on WhatsApp (+91 8970506004) →
-                    </a>
-                  </div>
-                </div>
-
-                {/* Official Email */}
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">
-                    ✉️
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0a192f] text-sm uppercase tracking-wider mb-1">
-                      Official Email
-                    </h3>
-                    <p className="text-xs text-slate-600">
-                      <a href="mailto:info@cambridgeacademyofenglish.com" className="hover:text-[#0a192f]">
-                        info@cambridgeacademyofenglish.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Working Hours */}
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl flex-shrink-0">
-                    ⏰
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0a192f] text-sm uppercase tracking-wider mb-1">
-                      Business Hours
-                    </h3>
-                    <p className="text-xs text-slate-600">
-                      Monday to Saturday: <strong>9:00 AM – 9:00 PM</strong><br />
-                      Sunday: <strong>By Appointment</strong>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Callback Widget */}
-            <CallbackForm initialCourse="General Enquiry / Campus Visit" />
-          </div>
-
-          {/* Right Column: Full Interactive Lead Form (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <EnquiryForm
-              initialCourse="Spoken English Offline (Classroom)"
-              source="Contact Page"
-              compact={false}
-            />
-
-            {/* Embedded Responsive Google Maps */}
-            <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-md">
-              <div className="flex items-center justify-between mb-3 px-2">
-                <span className="text-xs font-bold text-[#0a192f] uppercase tracking-wider">
-                  Live Campus Location Map
-                </span>
-                <span className="text-[11px] text-slate-500">Kammanahalli, Bangalore</span>
-              </div>
-              <div className="rounded-2xl overflow-hidden h-80 w-full border border-slate-100">
-                <iframe
-                  title="Cambridge Academy of English Bangalore Map"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.262534015509!2d77.6356!3d13.0125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1726a2e99447%3A0xb30ff134a66e6328!2sCambridge%20Academy%20of%20English!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={false}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
+      {/* Form + map */}
+      <section className="section">
+        <div className="container-custom grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7" data-reveal="left">
+            <div className="relative overflow-hidden rounded-[28px] border border-line bg-white p-6 shadow-(--shadow-lift) sm:p-10">
+              <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: themeGradient(theme, 90) }} />
+              <EnquiryForm source="Contact Page" />
             </div>
           </div>
-
+          <div className="space-y-6 lg:col-span-5" data-reveal="right">
+            <LocationCard />
+            <div className="relative overflow-hidden rounded-3xl bg-brand-950 p-7 text-white">
+              <Rings className="-right-20 -top-20 h-60 w-60 text-white/10" />
+              <p className="relative text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">Getting here</p>
+              <p className="relative mt-3 text-[15px] leading-relaxed text-brand-100">
+                We&rsquo;re on the 2nd floor at No 87, Nehru Road in Kammanahalli — close to Kalyan Nagar, HRBR Layout and
+                Banaswadi. Walk in any time during opening hours for a free counselling session.
+              </p>
+              <a href={SITE.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-gold btn-sm relative mt-5">
+                Open in Google Maps <Icon name="arrow-up-right" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>

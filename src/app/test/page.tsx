@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 export default function TestPage() {
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -117,17 +118,17 @@ export default function TestPage() {
       : {
           level: 'Elementary (CEFR A1/A2)',
           rec: 'Spoken English Foundation (Campus/Online) / General English for Adults',
-          desc: 'We recommend starting with our speech lab foundations to build core sentence structures, vocabulary, and eliminate speaking hesitation.',
+          desc: 'We recommend starting with our classroom foundations to build core sentence structures, vocabulary, and eliminate speaking hesitation.',
         };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-24">
+    <div className="min-h-screen py-24">
       <div className="container-custom max-w-3xl">
         <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] bg-[#0a192f] px-4 py-1.5 rounded-full text-white inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#c9a45c] bg-[#141c49] px-4 py-1.5 rounded-full text-white inline-block mb-3">
             Quick Diagnostic Assessment
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#0a192f] mb-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#141c49] mb-2 tracking-tight">
             Free Online English Proficiency Test
           </h1>
           <p className="text-slate-600 text-sm">
@@ -141,18 +142,18 @@ export default function TestPage() {
               <span>
                 Question {currentIdx + 1} of {questions.length}
               </span>
-              <span className="text-[#d4af37]">CEFR Diagnostic</span>
+              <span className="text-[#c9a45c]">CEFR Diagnostic</span>
             </div>
 
             {/* Progress Bar */}
             <div className="w-full bg-slate-100 rounded-full h-2 mb-8">
               <div
-                className="bg-[#d4af37] h-2 rounded-full transition-all duration-300"
+                className="bg-[#c9a45c] h-2 rounded-full transition-all duration-300"
                 style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
               ></div>
             </div>
 
-            <h2 className="text-lg sm:text-xl font-bold text-[#0a192f] mb-8 leading-snug">
+            <h2 className="text-lg sm:text-xl font-bold text-[#141c49] mb-8 leading-snug">
               {questions[currentIdx].q}
             </h2>
 
@@ -161,7 +162,7 @@ export default function TestPage() {
                 <button
                   key={i}
                   onClick={() => handleAnswer(i)}
-                  className="text-left px-5 py-4 rounded-2xl border-2 border-slate-100 hover:border-[#d4af37] hover:bg-[#d4af37]/5 transition-all font-semibold text-sm text-slate-700 active:scale-[0.99]"
+                  className="text-left px-5 py-4 rounded-2xl border-2 border-slate-100 hover:border-[#c9a45c] hover:bg-[#c9a45c]/5 transition-all font-semibold text-sm text-slate-700 active:scale-[0.99]"
                 >
                   <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-600 inline-flex items-center justify-center text-xs mr-3 font-bold">
                     {String.fromCharCode(65 + i)}
@@ -172,18 +173,18 @@ export default function TestPage() {
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 border-2 border-[#d4af37] shadow-2xl text-center space-y-6">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 border-2 border-[#c9a45c] shadow-2xl text-center space-y-6">
             <div className="w-20 h-20 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner">
-              🏆
+              <Icon name="award" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" />
             </div>
 
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mb-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141c49] mb-2">
                 Assessment Completed!
               </h2>
               <p className="text-base text-slate-600">
                 Your Estimated Score:{' '}
-                <strong className="text-2xl text-[#0a192f] font-black">
+                <strong className="text-2xl text-[#141c49] font-black">
                   {score} / {questions.length}
                 </strong>
               </p>
@@ -194,14 +195,14 @@ export default function TestPage() {
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Estimated CEFR Proficiency:
                 </p>
-                <p className="text-lg font-black text-[#0a192f]">{levelInfo.level}</p>
+                <p className="text-lg font-black text-[#141c49]">{levelInfo.level}</p>
               </div>
 
               <div>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Recommended Course Pathway:
                 </p>
-                <p className="text-sm font-bold text-[#d4af37]">{levelInfo.rec}</p>
+                <p className="text-sm font-bold text-[#c9a45c]">{levelInfo.rec}</p>
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
@@ -212,7 +213,7 @@ export default function TestPage() {
             {/* Lead Capture for Score Report */}
             {!leadSubmitted ? (
               <form onSubmit={handleLeadSubmit} className="bg-amber-50/50 p-6 rounded-2xl border border-amber-200/60 text-left space-y-3">
-                <p className="font-bold text-xs text-[#0a192f] uppercase tracking-wider">
+                <p className="font-bold text-xs text-[#141c49] uppercase tracking-wider">
                   Get Detailed Diagnostic Report on WhatsApp:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -236,7 +237,7 @@ export default function TestPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#0a192f] text-white font-bold rounded-xl text-xs hover:bg-[#162447] transition-colors disabled:opacity-50"
+                  className="w-full py-2.5 bg-[#141c49] text-white font-bold rounded-xl text-xs hover:bg-[#1c2661] transition-colors disabled:opacity-50"
                 >
                   {loading ? 'Submitting...' : 'Send My Detailed Report & Batch Options →'}
                 </button>
@@ -256,7 +257,7 @@ export default function TestPage() {
               </button>
               <Link
                 href="/courses"
-                className="px-6 py-2.5 bg-[#0a192f] text-white font-bold rounded-full text-xs hover:bg-[#162447] transition-colors"
+                className="px-6 py-2.5 bg-[#141c49] text-white font-bold rounded-full text-xs hover:bg-[#1c2661] transition-colors"
               >
                 Browse All Programmes
               </Link>

@@ -39,6 +39,17 @@ function clearFailedAttempts(ip: string) {
 }
 
 export async function POST(req: NextRequest) {
+  // Fail clearly when the server has no admin password configured.
+  if (!process.env.ADMIN_SECRET_KEY || process.env.ADMIN_SECRET_KEY.trim().length < 8) {
+    return jsonAdminResponse(
+      {
+        success: false,
+        error: 'Staff login is not configured on this server. Set ADMIN_SECRET_KEY (at least 8 characters) in the hosting environment variables and redeploy.',
+      },
+      { status: 503 }
+    );
+  }
+
   // Reject query-string parameters
   if (req.nextUrl.searchParams.has('key') || req.nextUrl.searchParams.has('password')) {
     return jsonAdminResponse(

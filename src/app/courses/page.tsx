@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { COURSES_DATA, CourseDetail } from '@/data/coursesData';
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
+import Icon from '@/components/Icon';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Courses' },
@@ -39,22 +42,16 @@ export default function CoursesDirectoryPage() {
   });
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-24">
+    <div className="min-h-screen pb-24">
       {/* 1. HERO HEADER - CLEAN & CONCISE */}
-      <section className="bg-[#0a192f] pt-28 pb-14 text-center relative overflow-hidden text-white">
-        <div className="absolute inset-0 bg-radial-gradient opacity-20 pointer-events-none"></div>
-        <div className="container-custom relative z-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#d4af37]/40 text-[#d4af37] text-xs font-bold tracking-widest uppercase mb-4 backdrop-blur-md">
-            <span>★</span> 21 Years of Educational Excellence in Bangalore
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black mb-3 tracking-tight">
-            Comprehensive Course Directory
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed max-w-2xl mx-auto">
-            Explore 25 world-class English language, exam coaching, and foreign language programmes taught by Cambridge &amp; CELTA certified faculty in Bangalore and live online.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Courses"
+        title="Comprehensive"
+        highlight="Course Directory"
+        intro="Explore every English, exam-preparation, teacher-training and foreign-language course we offer — in our Kammanahalli classrooms or live online."
+        crumbs={[{ label: "Comprehensive Course Directory" }]}
+        theme={CATEGORY_THEME["english-adults"]}
+      />
 
       {/* 2. SEARCH & FILTER CONTROLS (SEPARATE SECTION BELOW HERO) */}
       <section className="bg-white border-b border-slate-200 py-6 shadow-sm">
@@ -63,14 +60,14 @@ export default function CoursesDirectoryPage() {
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-4">
             <div className="relative flex-1 max-w-md">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
-                🔍
+                <Icon name="sparkle" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" />
               </span>
               <input
                 type="text"
                 placeholder="Search by course name (e.g. IELTS, Spoken English, German)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] text-slate-900 placeholder:text-slate-400"
+                className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#141c49] text-slate-900 placeholder:text-slate-400"
               />
               {searchQuery && (
                 <button
@@ -89,15 +86,15 @@ export default function CoursesDirectoryPage() {
               <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
                 {[
                   { id: 'all', label: 'All Formats' },
-                  { id: 'offline', label: '🏫 Campus' },
-                  { id: 'online', label: '💻 Online Live' },
+                  { id: 'offline', label: 'Classroom' },
+                  { id: 'online', label: 'Live Online' },
                 ].map((m) => (
                   <button
                     key={m.id}
                     onClick={() => setSelectedMode(m.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       selectedMode === m.id
-                        ? 'bg-[#0a192f] text-white shadow-sm'
+                        ? 'bg-[#141c49] text-white shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -116,7 +113,7 @@ export default function CoursesDirectoryPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 ${
                   selectedCategory === cat.id
-                    ? 'bg-[#0a192f] text-[#d4af37] shadow-md border border-[#d4af37]/40'
+                    ? 'bg-[#141c49] text-[#c9a45c] shadow-md border border-[#c9a45c]/40'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -131,7 +128,7 @@ export default function CoursesDirectoryPage() {
       <section className="container-custom pt-12">
         {filteredCourses.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8">
-            <span className="text-5xl block mb-4">📚</span>
+            <Icon name="book" className="mx-auto mb-4 block h-12 w-12 text-brand-400" />
             <h3 className="text-xl font-bold text-slate-800">No matching courses found</h3>
             <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">
               We could not find any programme matching &ldquo;{searchQuery}&rdquo;. Try another keyword or browse our full catalogue.
@@ -142,7 +139,7 @@ export default function CoursesDirectoryPage() {
                 setSelectedCategory('all');
                 setSelectedMode('all');
               }}
-              className="mt-6 px-6 py-2.5 bg-[#0a192f] text-white font-bold rounded-full text-xs hover:bg-[#162447] transition-colors"
+              className="mt-6 px-6 py-2.5 bg-[#141c49] text-white font-bold rounded-full text-xs hover:bg-[#1c2661] transition-colors"
             >
               Reset Filters
             </button>
@@ -166,7 +163,7 @@ export default function CoursesDirectoryPage() {
                     
                     {/* Top Badges */}
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                      <span className="px-3 py-1 bg-[#0a192f]/90 text-[#d4af37] text-[11px] font-bold rounded-full backdrop-blur-md border border-[#d4af37]/30">
+                      <span className="px-3 py-1 bg-[#141c49]/90 text-[#c9a45c] text-[11px] font-bold rounded-full backdrop-blur-md border border-[#c9a45c]/30">
                         {c.categoryName}
                       </span>
                       <span className="px-2.5 py-0.5 bg-white/90 text-slate-800 text-[10px] font-bold rounded-full backdrop-blur-md">
@@ -183,7 +180,7 @@ export default function CoursesDirectoryPage() {
 
                   {/* Card Body */}
                   <div className="p-6">
-                    <h3 className="text-lg font-bold text-[#0a192f] group-hover:text-[#d4af37] transition-colors line-clamp-2 leading-snug">
+                    <h3 className="text-lg font-bold text-[#141c49] group-hover:text-[#c9a45c] transition-colors line-clamp-2 leading-snug">
                       <Link href={`/courses/${c.slug}`}>{c.title}</Link>
                     </h3>
 
@@ -207,7 +204,7 @@ export default function CoursesDirectoryPage() {
                 <div className="p-6 pt-0 flex items-center gap-3">
                   <Link
                     href={`/courses/${c.slug}`}
-                    className="flex-1 py-2.5 bg-[#0a192f] hover:bg-[#162447] text-white text-xs font-bold rounded-xl text-center transition-colors shadow-sm"
+                    className="flex-1 py-2.5 bg-[#141c49] hover:bg-[#1c2661] text-white text-xs font-bold rounded-xl text-center transition-colors shadow-sm"
                   >
                     View Details
                   </Link>
@@ -220,7 +217,7 @@ export default function CoursesDirectoryPage() {
                     className="px-3.5 py-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center"
                     title="Enquire on WhatsApp"
                   >
-                    💬
+                    <Icon name="whatsapp" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" />
                   </a>
                 </div>
               </div>
@@ -231,9 +228,9 @@ export default function CoursesDirectoryPage() {
 
       {/* 4. ADMISSIONS ASSISTANCE BANNER */}
       <section className="container-custom mt-20">
-        <div className="bg-gradient-to-r from-[#0a192f] to-[#162447] text-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="bg-gradient-to-r from-[#141c49] to-[#1c2661] text-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
-            <span className="text-xs uppercase tracking-widest text-[#d4af37] font-bold">
+            <span className="text-xs uppercase tracking-widest text-[#c9a45c] font-bold">
               Unsure Which Course to Choose?
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-3">
@@ -254,7 +251,7 @@ export default function CoursesDirectoryPage() {
                   );
                 }
               }}
-              className="px-8 py-3.5 bg-[#d4af37] hover:bg-[#b89628] text-[#0a192f] font-bold rounded-full text-xs shadow-lg transition-all hover:-translate-y-0.5"
+              className="px-8 py-3.5 bg-[#c9a45c] hover:bg-[#b08d45] text-[#141c49] font-bold rounded-full text-xs shadow-lg transition-all hover:-translate-y-0.5"
             >
               Book Free Counselling Session
             </button>
@@ -262,7 +259,7 @@ export default function CoursesDirectoryPage() {
               href="tel:08040943580"
               className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full text-xs border border-white/20 transition-all text-center"
             >
-              📞 Call 080-40943580
+              <Icon name="phone" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /> Call 080-40943580
             </a>
           </div>
         </div>

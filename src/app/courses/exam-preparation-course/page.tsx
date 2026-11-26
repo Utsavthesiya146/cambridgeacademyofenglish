@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ExamPreparationCoursePage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">
@@ -38,7 +38,7 @@ export default function ExamPreparationCoursePage() {
 
             <div className="mb-8">
               <img 
-                src="https://cambridgeacademyofenglish.com/storage/media/Exam_Preparation_Course1.jpg" 
+                src="/images/course-exam.jpg" 
                 alt="Exam Preparation Training in Bangalore" 
                 className="w-full h-auto rounded-lg shadow-md mb-8"
               />

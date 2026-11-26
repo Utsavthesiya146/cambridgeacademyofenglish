@@ -7,12 +7,12 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-slate-50 py-20">
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden py-20">
       {/* Abstract Background Shapes */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/20 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(#0a192f_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(#141c49_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
       </div>
 
       <div className="container-custom relative z-10 fade-in-up">

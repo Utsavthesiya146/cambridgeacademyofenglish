@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export default function TEFLCoursesPage() {
   return (
     <>
-      <section className="text-block pt-12 pb-6 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold text-gray-800">TEFL Courses In Bangalore | TEFL Certification in Bangalore</h1>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Courses"
+        title="TEFL Courses In Bangalore | TEFL Certification"
+        highlight="in Bangalore"
+        crumbs={[{ label: "Courses", href: "/courses" }, { label: "TEFL Courses In Bangalore | TEFL…" }]}
+        theme={CATEGORY_THEME["teacher-training"]}
+      />
 
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-8">

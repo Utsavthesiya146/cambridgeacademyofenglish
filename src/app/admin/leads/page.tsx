@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
 
 interface Lead {
   id: string;
@@ -359,7 +360,7 @@ export default function AdminDashboardPage() {
           <div>
             <div className="flex items-center gap-3">
               <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-[#0a192f]">
+              <h1 className="text-2xl md:text-3xl font-extrabold text-[#141c49]">
                 Cambridge Academy &ndash; Administration Portal
               </h1>
             </div>
@@ -400,7 +401,7 @@ export default function AdminDashboardPage() {
             {isAuthenticated && activeTab === 'leads' && (
               <button
                 onClick={exportCSV}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#0a192f] hover:bg-[#162447] rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#141c49] hover:bg-[#1c2661] rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
               >
                 &dArr; Export CSV
               </button>
@@ -419,10 +420,10 @@ export default function AdminDashboardPage() {
         {/* Authentication Card */}
         {!isAuthenticated ? (
           <div className="max-w-md mx-auto mt-16 bg-white p-8 rounded-2xl shadow-xl border border-slate-100 text-center">
-            <div className="w-16 h-16 bg-[#0a192f] text-[#d4af37] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-black">
+            <div className="w-16 h-16 bg-[#141c49] text-[#c9a45c] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-black">
               CAE
             </div>
-            <h2 className="text-xl font-bold text-[#0a192f] mb-1">
+            <h2 className="text-xl font-bold text-[#141c49] mb-1">
               Admissions &amp; Academic Security
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -436,13 +437,13 @@ export default function AdminDashboardPage() {
                   value={adminKey}
                   onChange={(e) => setAdminKey(e.target.value)}
                   placeholder="Enter Admin Password"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-center text-sm focus:outline-none focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-center text-sm focus:outline-none focus:border-[#c9a45c] focus:ring-2 focus:ring-[#c9a45c]/20"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-[#0a192f] hover:bg-[#162447] text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
+                className="w-full py-3 bg-[#141c49] hover:bg-[#1c2661] text-white font-bold text-sm rounded-xl transition-all shadow-md disabled:opacity-50"
               >
                 {loading ? 'Authenticating...' : 'Unlock Portal'}
               </button>
@@ -455,7 +456,7 @@ export default function AdminDashboardPage() {
             )}
 
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-              <span>🔒</span>
+              <span><Icon name="shield" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /></span>
               <span>Encrypted HttpOnly &bull; SameSite=Strict Session</span>
             </div>
           </div>
@@ -468,22 +469,22 @@ export default function AdminDashboardPage() {
                 onClick={() => setActiveTab('leads')}
                 className={`pb-3 px-2 text-sm font-bold border-b-2 transition-colors flex items-center gap-2 ${
                   activeTab === 'leads'
-                    ? 'border-[#0a192f] text-[#0a192f]'
+                    ? 'border-[#141c49] text-[#141c49]'
                     : 'border-transparent text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <span>📋</span>
+                <span><Icon name="clipboard" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /></span>
                 <span>Student Leads ({leads.length})</span>
               </button>
               <button
                 onClick={() => setActiveTab('certificates')}
                 className={`pb-3 px-2 text-sm font-bold border-b-2 transition-colors flex items-center gap-2 ${
                   activeTab === 'certificates'
-                    ? 'border-[#0a192f] text-[#0a192f]'
+                    ? 'border-[#141c49] text-[#141c49]'
                     : 'border-transparent text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <span>🎓</span>
+                <span><Icon name="graduation" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /></span>
                 <span>Certificate Registry ({certificates.length})</span>
               </button>
             </div>
@@ -494,7 +495,7 @@ export default function AdminDashboardPage() {
                 {/* Stats */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {[
-                    { label: 'Total Enquiries', count: leads.length, color: 'text-[#0a192f]' },
+                    { label: 'Total Enquiries', count: leads.length, color: 'text-[#141c49]' },
                     { label: 'New Uncontacted', count: leads.filter((l) => l.status === 'New').length, color: 'text-blue-600' },
                     { label: 'In Follow-up', count: leads.filter((l) => l.status === 'Follow-up').length, color: 'text-purple-600' },
                     { label: 'Enrolled / Converted', count: leads.filter((l) => l.status === 'Converted').length, color: 'text-emerald-600' },
@@ -513,7 +514,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={filterStatus}
                       onChange={(e) => setFilterStatus(e.target.value)}
-                      className="text-xs font-semibold px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                      className="text-xs font-semibold px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                     >
                       <option value="All">All Statuses</option>
                       <option value="New">New</option>
@@ -528,7 +529,7 @@ export default function AdminDashboardPage() {
                       placeholder="Search candidate name, phone, course..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                     />
                   </div>
                 </div>
@@ -563,7 +564,7 @@ export default function AdminDashboardPage() {
                                 </span>
                               </td>
                               <td className="py-4 px-4">
-                                <a href={`tel:${lead.phone}`} className="font-semibold text-slate-700 hover:text-[#0a192f]">
+                                <a href={`tel:${lead.phone}`} className="font-semibold text-slate-700 hover:text-[#141c49]">
                                   {lead.phone}
                                 </a>
                                 {lead.email && (
@@ -611,7 +612,7 @@ export default function AdminDashboardPage() {
                                   defaultValue={lead.notes || ''}
                                   placeholder="Add note..."
                                   onBlur={(e) => handleNotesChange(lead.id, e.target.value)}
-                                  className="w-full text-[11px] px-2 py-1 border border-slate-200 rounded focus:border-[#d4af37] focus:outline-none bg-slate-50/50"
+                                  className="w-full text-[11px] px-2 py-1 border border-slate-200 rounded focus:border-[#c9a45c] focus:outline-none bg-slate-50/50"
                                 />
                               </td>
                               <td className="py-4 px-4 text-right whitespace-nowrap space-x-2">
@@ -620,7 +621,7 @@ export default function AdminDashboardPage() {
                                   className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors"
                                   title="Call Student"
                                 >
-                                  📞
+                                  <Icon name="phone" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" />
                                 </a>
                                 <a
                                   href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
@@ -631,7 +632,7 @@ export default function AdminDashboardPage() {
                                   className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-green-50 text-green-600 hover:bg-green-600 hover:text-white transition-colors"
                                   title="Open WhatsApp"
                                 >
-                                  💬
+                                  <Icon name="whatsapp" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" />
                                 </a>
                               </td>
                             </tr>
@@ -654,14 +655,14 @@ export default function AdminDashboardPage() {
                       placeholder="Search certificate number, student, course..."
                       value={certSearch}
                       onChange={(e) => setCertSearch(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                     />
                   </div>
                   <div className="flex items-center gap-3">
                     <Link
                       href="/verification"
                       target="_blank"
-                      className="text-xs font-bold text-[#0a192f] hover:text-[#d4af37] underline"
+                      className="text-xs font-bold text-[#141c49] hover:text-[#c9a45c] underline"
                     >
                       Open Public Verification Page &rarr;
                     </Link>
@@ -728,7 +729,7 @@ export default function AdminDashboardPage() {
                                 <Link
                                   href={`/verification?number=${encodeURIComponent(c.certificateNumber)}`}
                                   target="_blank"
-                                  className="inline-block px-2.5 py-1 text-[11px] font-bold text-[#0a192f] bg-slate-100 hover:bg-[#d4af37] hover:text-white rounded transition-colors"
+                                  className="inline-block px-2.5 py-1 text-[11px] font-bold text-[#141c49] bg-slate-100 hover:bg-[#c9a45c] hover:text-white rounded transition-colors"
                                 >
                                   Verify &rarr;
                                 </Link>
@@ -755,7 +756,7 @@ export default function AdminDashboardPage() {
               >
                 &times;
               </button>
-              <h3 className="text-lg font-black text-[#0a192f] mb-1">
+              <h3 className="text-lg font-black text-[#141c49] mb-1">
                 Register Issued Certificate
               </h3>
               <p className="text-xs text-slate-500 mb-6">
@@ -773,7 +774,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. CAE/2024/00123"
                     value={newCert.certificateNumber}
                     onChange={(e) => setNewCert({ ...newCert, certificateNumber: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                   />
                 </div>
 
@@ -787,7 +788,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Rahul Sharma"
                     value={newCert.studentName}
                     onChange={(e) => setNewCert({ ...newCert, studentName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                   />
                 </div>
 
@@ -801,7 +802,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Diploma in English Language"
                     value={newCert.courseName}
                     onChange={(e) => setNewCert({ ...newCert, courseName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                   />
                 </div>
 
@@ -815,7 +816,7 @@ export default function AdminDashboardPage() {
                       required
                       value={newCert.issueDate}
                       onChange={(e) => setNewCert({ ...newCert, issueDate: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                     />
                   </div>
                   <div>
@@ -827,7 +828,7 @@ export default function AdminDashboardPage() {
                       onChange={(e) =>
                         setNewCert({ ...newCert, status: e.target.value as Certificate['status'] })
                       }
-                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#c9a45c]"
                     >
                       <option value="VALID">VALID</option>
                       <option value="REVOKED">REVOKED</option>

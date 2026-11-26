@@ -7,10 +7,10 @@ export const metadata = {
 
 export default function SitemapPage() {
   return (
-    <div className="bg-slate-50 min-h-screen pb-24">
+    <div className="min-h-screen pb-24">
       {/* Header */}
       <div className="bg-primary pt-24 pb-16 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#0a192f_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(#141c49_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
         <div className="container-custom relative z-10 fade-in-up">
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Sitemap</h1>
           <p className="text-lg text-slate-300 font-light max-w-2xl mx-auto">
@@ -42,7 +42,7 @@ export default function SitemapPage() {
                 <li><Link href="/courses/learn-english-speaking-course-online" className="hover:text-accent transition-colors">Spoken English</Link></li>
                 <li><Link href="/courses/ielts-coaching-in-bangalore" className="hover:text-accent transition-colors">IELTS & PTE Preparation</Link></li>
                 <li><Link href="/courses/foreign-language-courses" className="hover:text-accent transition-colors">Foreign Languages</Link></li>
-                <li><Link href="/courses/Diploma-in-English-Language" className="hover:text-accent transition-colors">Diploma in English Language</Link></li>
+                <li><Link href="/courses/diploma-in-english-language" className="hover:text-accent transition-colors">Diploma in English Language</Link></li>
                 <li><Link href="/courses/teacher-training" className="hover:text-accent transition-colors">Teacher Training</Link></li>
               </ul>
             </div>

@@ -87,7 +87,7 @@ export const IMAGE_REGISTRY: Record<string, ImageAssetRegistration> = {
   'faculty-spoken-english': {
     id: 'faculty-spoken-english',
     path: '/images/courses/course-advanced-spoken.jpg',
-    alt: 'Communicative English and speech lab instruction at Cambridge Academy',
+    alt: 'Communicative English and classroom instruction at Cambridge Academy',
     assignedPageOrCourse: 'Faculty Credentials & Methodology',
     category: 'faculty',
     type: 'photo',
@@ -227,7 +227,7 @@ export const IMAGE_REGISTRY: Record<string, ImageAssetRegistration> = {
   'course-spoken-english-offline': {
     id: 'course-spoken-english-offline',
     path: '/images/course-spoken.jpg',
-    alt: 'Spoken English Classroom speech lab in Bangalore',
+    alt: 'Spoken English Classroom classroom in Bangalore',
     assignedPageOrCourse: 'Spoken English Offline (Bangalore Campus)',
     category: 'course',
     type: 'photo',

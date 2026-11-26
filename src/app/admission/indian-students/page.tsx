@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export const metadata: Metadata = {
   title: "Admission Form For Indian Students | Cambridge Academy of English",
@@ -7,16 +9,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen pb-24">
-      <section className="relative py-24 bg-primary text-white mb-12">
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-6">Admission Form For Indian Students</h1>
-          <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto">
-            Fill out the application form below to begin your journey with us.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden min-h-screen pb-24">
+      <PageHero
+        eyebrow="Admission"
+        title="Admission Form For"
+        highlight="Indian Students"
+        intro="Fill out the application form below to begin your journey with us."
+        crumbs={[{ label: "Admission", href: "/admission" }, { label: "Admission Form For Indian Students" }]}
+        theme={CATEGORY_THEME["foreign-nationals"]}
+      />
 
       <div className="container-custom max-w-4xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 md:p-12">

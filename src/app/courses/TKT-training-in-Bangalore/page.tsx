@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export default function TKTTrainingPage() {
   return (
     <>
-      <section className="text-block pt-12 pb-6 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold text-gray-800">TKT training in Bangalore</h1>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Courses"
+        title="TKT training"
+        highlight="in Bangalore"
+        crumbs={[{ label: "Courses", href: "/courses" }, { label: "TKT training in Bangalore" }]}
+        theme={CATEGORY_THEME["teacher-training"]}
+      />
 
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-8">

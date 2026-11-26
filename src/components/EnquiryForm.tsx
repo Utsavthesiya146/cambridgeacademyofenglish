@@ -87,62 +87,58 @@ export default function EnquiryForm({
     }
   };
 
+  const options = COURSES_LIST.includes(formData.course) ? COURSES_LIST : [formData.course, ...COURSES_LIST];
+  const two = compact ? '' : 'sm:grid-cols-2';
+
   if (status === 'success') {
     return (
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center animate-fade-in">
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
-          ✓
+      <div className="animate-pop-in py-6 text-center">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/50">
+          <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
         </div>
-        <h3 className="text-xl font-bold text-emerald-900 mb-2">Enquiry Received!</h3>
-        <p className="text-sm text-emerald-700 leading-relaxed max-w-md mx-auto mb-6">
-          Thank you, <strong>{formData.name}</strong>. Our senior academic counselor will call you shortly on <strong>{formData.phone}</strong> to guide you through batch timings, syllabus, and course details.
+        <h3 className="mt-5 text-2xl font-bold text-ink">Thank you, {formData.name.split(' ')[0]}!</h3>
+        <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted">
+          We&rsquo;ve received your enquiry for <strong className="text-ink">{formData.course}</strong>. Our admissions team will call you on{' '}
+          <strong className="text-ink">{formData.phone}</strong> shortly.
         </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-3">
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <a
-            href={`https://wa.me/918970506004?text=${encodeURIComponent(
-              `Hi, I just submitted an enquiry for ${formData.course}. Name: ${formData.name}.`
-            )}`}
+            href={`https://wa.me/918970506004?text=${encodeURIComponent(`Hi, I just submitted an enquiry for ${formData.course}. Name: ${formData.name}.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('Enquiry Success Screen')}
-            className="inline-flex items-center justify-center px-6 py-2.5 bg-[#25D366] text-white font-bold rounded-xl text-xs hover:bg-[#20ba59] transition-colors"
+            className="btn-whatsapp"
           >
-            💬 Fast-Track on WhatsApp
+            Continue on WhatsApp
           </a>
           <button
+            type="button"
             onClick={() => {
               setStatus('idle');
               setFormData({ ...formData, name: '', phone: '', email: '', message: '' });
             }}
-            className="px-6 py-2.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 rounded-xl transition-colors"
+            className="btn-outline"
           >
-            Submit Another Query
+            Send another enquiry
           </button>
         </div>
       </div>
     );
   }
 
+  const label = 'mb-1.5 block text-[13px] font-semibold text-ink/80';
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={`bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 ${
-        compact ? 'max-w-md' : 'w-full'
-      }`}
-    >
+    <form onSubmit={handleSubmit} className="w-full">
       <div className="mb-6">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#d4af37] bg-[#0a192f] px-3 py-1 rounded-full inline-block mb-2">
-          Admissions Open 2026
-        </span>
-        <h3 className="text-xl md:text-2xl font-bold text-[#0a192f]">
-          Enquire About This Course
+        <p className="eyebrow">Admissions open</p>
+        <h3 className="mt-2 text-[1.45rem] font-bold leading-tight text-ink sm:text-2xl">
+          {compact ? 'Enquire about this course' : 'Book your free counselling session'}
         </h3>
-        <p className="text-xs text-slate-500 mt-1">
-          Get personal counselling, syllabus breakdown, and batch schedule.
-        </p>
+        <p className="mt-1.5 text-[14px] text-muted">Fees, syllabus and batch timings — we&rsquo;ll call you back.</p>
       </div>
 
-      {/* Spam Honeypot - hidden from real users */}
+      {/* Spam honeypot — hidden from real users */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website_check">Leave empty</label>
         <input
@@ -157,83 +153,90 @@ export default function EnquiryForm({
 
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
-            Full Name <span className="text-rose-500">*</span>
+          <label className={label} htmlFor="eq-name">
+            Full name <span className="text-crimson-600">*</span>
           </label>
           <input
+            id="eq-name"
             type="text"
             required
-            placeholder="e.g. Rahul Sharma"
+            autoComplete="name"
+            placeholder="Your name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] bg-slate-50/50"
+            className="field"
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 gap-4 ${two}`}>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Mobile Number <span className="text-rose-500">*</span>
+            <label className={label} htmlFor="eq-phone">
+              Mobile number <span className="text-crimson-600">*</span>
             </label>
             <input
+              id="eq-phone"
               type="tel"
+              inputMode="tel"
               required
+              autoComplete="tel"
               placeholder="10-digit mobile"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] bg-slate-50/50"
+              className="field"
             />
           </div>
-
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Email Address <span className="text-slate-400 font-normal">(Optional)</span>
+            <label className={label} htmlFor="eq-email">
+              Email <span className="font-normal text-muted">(optional)</span>
             </label>
             <input
+              id="eq-email"
               type="email"
+              autoComplete="email"
               placeholder="name@email.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] bg-slate-50/50"
+              className="field"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className={`grid grid-cols-1 gap-4 ${two}`}>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Course Interested In <span className="text-rose-500">*</span>
+            <label className={label} htmlFor="eq-course">
+              Course <span className="text-crimson-600">*</span>
             </label>
-            <select
-              value={formData.course}
-              onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-              className="w-full px-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] bg-white text-slate-800"
-            >
-              {COURSES_LIST.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="eq-course"
+                value={formData.course}
+                onChange={(e) => setFormData({ ...formData, course: e.target.value })}
+                className="field appearance-none pr-10"
+              >
+                {options.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round"><path d="m6 9 6 6 6-6" /></svg>
+            </div>
           </div>
-
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              Preferred Learning Mode
-            </label>
-            <div className="grid grid-cols-2 gap-2">
+            <span className={label}>Preferred mode</span>
+            <div className="grid min-h-12 grid-cols-2 gap-1 rounded-xl bg-brand-50 p-1" role="radiogroup" aria-label="Preferred mode">
               {['Offline', 'Online'].map((mode) => (
                 <button
                   type="button"
+                  role="radio"
+                  aria-checked={formData.learningMode === mode}
                   key={mode}
                   onClick={() => setFormData({ ...formData, learningMode: mode })}
-                  className={`py-2 text-xs font-bold rounded-xl border transition-all text-center ${
-                    formData.learningMode === mode
-                      ? 'bg-[#0a192f] text-white border-[#0a192f]'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  className={`rounded-lg text-[14px] font-semibold transition-all duration-300 ${
+                    formData.learningMode === mode ? 'bg-white text-brand-700 shadow-sm' : 'text-muted hover:text-ink'
                   }`}
                 >
-                  {mode === 'Offline' ? '🏫 Campus' : '💻 Online'}
+                  {mode === 'Offline' ? 'Classroom' : 'Online'}
                 </button>
               ))}
             </div>
@@ -241,44 +244,38 @@ export default function EnquiryForm({
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
-            Questions / Specific Requirements
+          <label className={label} htmlFor="eq-msg">
+            Anything we should know? <span className="font-normal text-muted">(optional)</span>
           </label>
           <textarea
-            rows={3}
-            placeholder="Let us know your current level, target exam score, or preferred schedule..."
+            id="eq-msg"
+            rows={compact ? 2 : 3}
+            placeholder="Your current level, target score or preferred timings"
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full px-4 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0a192f] bg-slate-50/50"
-          ></textarea>
+            className="field min-h-0 py-3"
+          />
         </div>
 
         {status === 'error' && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+          <div role="alert" className="animate-fade-in rounded-xl border border-crimson-100 bg-crimson-50 p-3 text-[14px] text-crimson-700">
             {errorMessage}
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="w-full py-3.5 bg-gradient-to-r from-[#0a192f] to-[#162447] text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all text-sm disabled:opacity-60 flex items-center justify-center gap-2"
-        >
+        <button type="submit" disabled={status === 'loading'} className="btn-accent shine w-full">
           {status === 'loading' ? (
             <>
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-              Submitting Enquiry...
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              Sending…
             </>
           ) : (
-            'Book My Free Consultation Session →'
+            <>Request a call back</>
           )}
         </button>
 
-        <p className="text-[10px] text-center text-slate-400">
-          🔒 100% Privacy Guaranteed. Your details are safe and never shared with third parties.
-        </p>
+        <p className="text-center text-[12.5px] text-muted">We only use your details to contact you about your enquiry.</p>
       </div>
     </form>
   );
 }
-

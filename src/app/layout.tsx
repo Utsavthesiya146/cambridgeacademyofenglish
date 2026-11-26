@@ -1,22 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit } from 'next/font/google';
+import { Raleway } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import SiteChrome from '@/components/SiteChrome';
 import CounsellingModal from '@/components/CounsellingModal';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { OrganizationSchema } from '@/components/StructuredData';
 
-const inter = Inter({
+// Raleway is the academy's original brand typeface (cambridgeacademyofenglish.com).
+const raleway = Raleway({
   subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-heading',
+  weight: ['400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-raleway',
   display: 'swap',
 });
 
@@ -24,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cambridgeacademyofenglish.vercel.app'),
   title: {
     default: 'Cambridge Academy of English | India’s No 1 Language Academy',
-    template: '%s | Cambridge Academy of English',
+    template: '%s',
   },
   description:
     'Speak with Confidence. Communicate with Excellence. 21 Years of Excellence in English Language Training, IELTS, PTE, Foreign Languages, and Kids English in Bangalore.',
@@ -93,19 +91,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={raleway.variable}>
       <head>
         <OrganizationSchema />
         <GoogleAnalytics />
       </head>
-      <body className="min-h-screen flex flex-col font-sans overflow-x-hidden bg-slate-50 text-slate-800 antialiased selection:bg-[#d4af37] selection:text-[#0a192f]">
-        <Header />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+      <body className="min-h-screen flex flex-col font-sans overflow-x-hidden text-ink antialiased">
+        <SiteChrome>
+          <Header />
+          <main className="flex-grow">{children}</main>
+          <Footer />
 
-        {/* Global Conversion Widgets */}
-        <FloatingWhatsApp />
-        <CounsellingModal />
+          {/* Global Conversion Widgets */}
+          <FloatingWhatsApp />
+          <CounsellingModal />
+        </SiteChrome>
 
         {/* Google Translate Integration */}
         <script

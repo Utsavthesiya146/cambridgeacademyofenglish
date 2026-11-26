@@ -1,294 +1,155 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import Icon, { type IconName } from '@/components/Icon';
+import { Rings, Laurel, Waves } from '@/components/Decor';
+import { CounsellingButton } from '@/components/home/HomeClient';
+import { CATEGORY_THEME, themeGradient } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Faculty Credentials & Teaching Methodology | Cambridge Academy of English Bangalore',
+  title: 'Our Trainers & Teaching Standards | Cambridge Academy of English Bangalore',
   description:
-    'Discover the teaching standards, qualifications, and communicative methodology of Cambridge Academy of English faculty in Bangalore. CELTA, TESOL, and certified international examination instructors with 21+ years of proven academic excellence.',
-  alternates: {
-    canonical: 'https://cambridgeacademyofenglish.vercel.app/our-trainers',
-  },
+    'TESOL / CELTA certified faculty qualified to teach IELTS, PTE, TOEFL and Cambridge English exams. TKT-certified trainers for A1–B2 and UK/USA-based faculty for C1–C2 in summer.',
+  alternates: { canonical: 'https://cambridgeacademyofenglish.vercel.app/our-trainers' },
 };
 
-const FACULTY_PILLARS = [
+const TEAMS: { title: string; level: string; text: string; image: string; theme: string; icon: IconName; areas: string[] }[] = [
   {
-    title: 'CELTA & TESOL Certified Language Mentors',
-    role: 'Communicative English & Speech Lab Faculty',
-    credentials: 'Cambridge CELTA, Trinity CertTESOL & Applied Linguistics',
-    experience: '10+ to 18+ Years Senior Teaching Experience',
-    specialisations: [
-      'Hesitation Removal & Conversational Eloquence',
-      'Accent Neutralization & Speech Lab Drills',
-      'CEFR-Aligned Grammar & Sentence Structuring',
-      'Impromptu Speaking & Debate Simulation',
-    ],
+    title: 'Communicative English',
+    level: 'Spoken English · General & Professional English',
+    text: 'TESOL / CELTA certified trainers who teach all four skills — reading, writing, listening and speaking — through role-plays, discussions and presentations.',
     image: '/images/courses/course-advanced-spoken.jpg',
-    overview:
-      'Our communicative English mentors specialize in active speech drills and immersive conversational techniques. They guide students through systematic voice modulation, vocabulary expansion, and public speaking confidence.',
+    theme: 'spoken-english',
+    icon: 'mic',
+    areas: ['Fluency & confidence', 'Grammar in context', 'Pronunciation', 'Presentations & interviews'],
   },
   {
-    title: 'International Examination Specialists',
-    role: 'IELTS, PTE & OET Master Instructors',
-    credentials: 'Certified IELTS, PTE, OET & Cambridge Assessment Preparation Specialists',
-    experience: '12+ Years Exam Strategy & Scoring Expertise',
-    specialisations: [
-      'IELTS Band 8.5+ Strategy Clinics',
-      'OET for Healthcare Professionals (Doctors & Nurses)',
-      'Timed Essay Structuring & Task 1/2 Rubrics',
-      '1-on-1 Diagnostic Speaking Evaluation',
-    ],
-    image: '/images/courses/course-corporate-trainer.jpg',
-    overview:
-      'Master coaches dedicated to high-stakes international examinations. Utilizing standardized evaluation frameworks, they provide line-by-line writing critiques and simulated speaking interviews.',
+    title: 'Exam preparation',
+    level: 'IELTS · PTE · TOEFL · OET · Cambridge',
+    text: 'Trainers qualified in teaching IELTS, PTE, TOEFL and Cambridge English exams, using time-tested techniques, mock tests and detailed feedback.',
+    image: '/images/courses/course-ielts.jpg',
+    theme: 'exam-preparation',
+    icon: 'award',
+    areas: ['Band-score strategies', 'Writing feedback', 'Speaking mock interviews', 'Timed practice tests'],
   },
   {
-    title: 'Accredited European & Asian Language Instructors',
-    role: 'German, French, Spanish & Japanese Faculty',
-    credentials: 'Goethe-Zertifikat C2, DALF C2, JLPT N1/N2 Native-Level Linguists',
-    experience: '10+ Years Immersive Language Instruction',
-    specialisations: [
-      'German A1 to B2 (Goethe-Zertifikat & Chancenkarte)',
-      'French A1 to B2 (DELF / DALF & TEF Canada)',
-      'Japanese N5 to N3 (JLPT for IT Professionals)',
-      'Cross-Cultural Business & Academic Etiquette',
-    ],
-    image: '/images/courses/course-japanese.jpg',
-    overview:
-      'Native-level European and Asian language instructors focusing on communicative vocabulary, listening comprehension, and official certification preparation for overseas studies and global IT careers.',
+    title: 'Teacher training',
+    level: 'TEFL / TESOL · Cambridge TKT',
+    text: 'Experienced teacher trainers who prepare new and practising teachers in methodology, lesson planning and classroom management.',
+    image: '/images/courses/course-tefl.jpg',
+    theme: 'teacher-training',
+    icon: 'teacher',
+    areas: ['Lesson planning', 'Teaching young learners', 'Classroom management', 'TKT modules'],
   },
   {
-    title: 'Corporate Communication & Executive Coaches',
-    role: 'Business English & Workplace Soft Skills Faculty',
-    credentials: 'Corporate Train-The-Trainer Certified, Senior Communication Consultants',
-    experience: '15+ Years Fortune 500 Executive Coaching',
-    specialisations: [
-      'Boardroom Presentations & Executive Eloquence',
-      'High-Stakes Commercial Negotiations',
-      'Strategic Email & Proposal Writing',
-      'Cross-Border Stakeholder Diplomacy',
-    ],
-    image: '/images/courses/course-business-communication.jpg',
-    overview:
-      'Seasoned corporate coaches training working professionals, software engineers, and executives to command global boardroom conversations with clarity, authority, and diplomatic precision.',
-  },
-  {
-    title: 'Academic Governance & Centre Leadership',
-    role: 'Academic Director & Curriculum Engineering',
-    credentials: '21+ Years Academy Leadership (Est. 2005, Bangalore)',
-    experience: '25,000+ Alumni Across 18+ Countries',
-    specialisations: [
-      'CEFR-Aligned Curriculum Development',
-      'Pedagogical Quality Audits & Batch Oversight',
-      'International Student Visa & FRRO Support',
-      'International Examination Benchmarks',
-    ],
-    image: '/images/hero-classroom.jpg',
-    overview:
-      'Since 2005, our academic management has upheld South India’s premier communicative language learning standards in Kammanahalli, Bangalore, mentoring over 25,000 learners from across India and 18+ foreign nations.',
+    title: 'Foreign languages',
+    level: 'German · French · Spanish · Chinese · Japanese · Arabic',
+    text: 'Language trainers for students of all ages, from beginner (A1) to advanced levels, online or in the classroom.',
+    image: '/images/courses/course-german.jpg',
+    theme: 'foreign-languages',
+    icon: 'languages',
+    areas: ['Beginner to advanced', 'Conversation practice', 'Exam-level preparation', 'Kids & adults'],
   },
 ];
 
-export default function OurTrainersPage() {
+const STANDARDS: { icon: IconName; t: string; d: string }[] = [
+  { icon: 'graduation', t: 'TESOL / CELTA certified', d: 'Professional faculty qualified in teaching IELTS, PTE, TOEFL and Cambridge English exams.' },
+  { icon: 'shield', t: 'TKT-certified for A1 – B2', d: 'Beginner to upper-intermediate classes are taught by TKT-certified Indian faculty with a British accent.' },
+  { icon: 'globe', t: 'UK / USA faculty for C1 – C2', d: 'Advanced classes are also taught by UK- and USA-based faculty during the summer.' },
+  { icon: 'clipboard', t: 'Personal study plans', d: 'Your trainer builds a plan around your goals and gives regular feedback from day one.' },
+];
+
+export default function TrainersPage() {
+  const theme = CATEGORY_THEME['teacher-training'];
   return (
-    <div className="bg-slate-50 min-h-screen">
-      {/* 1. HERO SECTION */}
-      <section className="bg-[#0a192f] text-white pt-28 pb-16 relative overflow-hidden">
-        <div className="container-custom relative z-10 text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#d4af37]/40 text-[#d4af37] text-xs font-bold tracking-widest uppercase mb-5 backdrop-blur-md">
-            <span>★</span> Faculty Credentials &bull; 21 Years of Excellence
-          </div>
+    <div className="pb-20">
+      <PageHero
+        eyebrow="Our trainers"
+        title="Certified trainers."
+        highlight="Personal attention."
+        intro="Every class at Cambridge Academy of English is taught by qualified faculty who follow one standard: a clear CEFR path, real speaking practice and constant feedback."
+        crumbs={[{ label: 'About', href: '/about' }, { label: 'Our trainers' }]}
+        theme={theme}
+        image="/images/course-teacher.jpg"
+      />
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 leading-tight">
-            Faculty Credentials &amp; Teaching Methodology
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto">
-            Our instructional standards are anchored in Cambridge Assessment English, CELTA, TESOL, and British Council evaluation frameworks. Experience personalized speech coaching and proven examination success.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs">
-            <Link
-              href="/book"
-              className="px-6 py-3 bg-[#d4af37] hover:bg-[#b89628] text-[#0a192f] font-black rounded-full transition-all shadow-lg hover:-translate-y-0.5"
-            >
-              Book Diagnostic Mentor Assessment →
-            </Link>
-            <Link
-              href="/courses"
-              className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full transition-all border border-white/20"
-            >
-              Explore All 24+ Course Syllabi
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. STATS BAR */}
-      <section className="bg-white border-b border-slate-200 py-6">
-        <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="text-2xl sm:text-3xl font-black text-[#0a192f]">21+</p>
-              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">Years of Teaching Legacy</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-black text-[#d4af37]">100%</p>
-              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">Certified Faculty Standards</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-black text-[#0a192f]">12 : 1</p>
-              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">Max Student-to-Teacher Ratio</p>
-            </div>
-            <div>
-              <p className="text-2xl sm:text-3xl font-black text-[#d4af37]">25,000+</p>
-              <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider mt-1">Successful Alumni Mentored</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FACULTY STANDARDS GRID */}
-      <section className="container-custom py-16 sm:py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] bg-[#0a192f] px-3.5 py-1.5 rounded-full text-white inline-block mb-3">
-            Academic Faculty Standards
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f] tracking-tight">
-            Core Faculty Competencies &amp; Specialisations
-          </h2>
-          <p className="text-slate-600 text-xs sm:text-sm mt-2">
-            Every instructor at Cambridge Academy is evaluated for communicative pedagogy, student empathy, diagnostic error-correction, and proven score enhancement.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FACULTY_PILLARS.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
-            >
-              <div className="p-6 sm:p-8">
-                {/* Visual Header */}
-                <div className="flex items-start gap-4 mb-5">
-                  <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#d4af37] shadow-md bg-slate-100 flex-shrink-0">
-                    <img
-                      src={pillar.image}
-                      alt={pillar.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0a192f] text-[10px] font-bold uppercase tracking-wider mb-1">
-                      {pillar.experience}
-                    </span>
-                    <h3 className="text-base font-bold text-[#0a192f] group-hover:text-[#d4af37] transition-colors leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-[#d4af37] font-semibold mt-0.5">
-                      {pillar.role}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Credentials */}
-                <div className="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-100">
-                  <p className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Qualifications &amp; Standards:</p>
-                  <p className="text-xs text-slate-800 font-semibold mt-0.5">{pillar.credentials}</p>
-                </div>
-
-                {/* Bio */}
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  {pillar.overview}
-                </p>
-
-                {/* Specialisations */}
-                <div>
-                  <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-2">Core Pedagogical Focus:</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {pillar.specialisations.map((spec, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-[11px] font-medium"
-                      >
-                        &bull; {spec}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Footer */}
-              <div className="p-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
-                <Link
-                  href="/book"
-                  className="text-xs font-bold text-[#0a192f] hover:text-[#d4af37] transition-colors flex items-center gap-1"
-                >
-                  Book Assessment →
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-3 py-1.5 bg-[#0a192f] text-white text-[11px] font-bold rounded-lg hover:bg-[#162447] transition-colors"
-                >
-                  Enquire
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Dynamic Allocation Notice */}
-        <div className="mt-12 p-6 rounded-2xl bg-amber-50/80 border border-amber-200 text-center max-w-3xl mx-auto">
-          <p className="text-xs text-amber-900 font-bold uppercase tracking-wider mb-1">
-            Institutional Mentor Allocation Policy
-          </p>
-          <p className="text-xs text-amber-800 leading-relaxed">
-            In accordance with our 21-year academic policy, specific mentors are assigned dynamically after every student’s diagnostic level evaluation. This guarantees personalized learning velocity, optimal batch synergy, and tailored milestone monitoring.
-          </p>
-        </div>
-      </section>
-
-      {/* 4. TEACHING METHODOLOGY HIGHLIGHT */}
-      <section className="bg-white py-16 border-t border-slate-200">
-        <div className="container-custom">
-          <div className="bg-[#0a192f] text-white rounded-3xl p-8 sm:p-12 shadow-xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37]">
-                  The Cambridge Pedagogical Standard
+      {/* Standards */}
+      <section className="relative z-10 -mt-10">
+        <div className="container-custom grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STANDARDS.map((s, i) => {
+            const t = Object.values(CATEGORY_THEME)[i + 3];
+            return (
+              <div key={s.t} className="card card-hover p-6" data-reveal data-reveal-delay={i * 80}>
+                <span className="grid h-11 w-11 place-items-center rounded-xl text-white" style={{ background: themeGradient(t) }}>
+                  <Icon name={s.icon} className="h-5 w-5" />
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  Why Our Students Achieve Communicative Fluency &amp; Top Bands
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  Unlike traditional lecture-based tutoring, our faculty utilize the communicative methodology aligned with Cambridge Assessment English and the British Council. 80% of classroom time is dedicated to active speech, debate, structured listening labs, and real-time pronunciation refinement.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-200">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#d4af37]">✓</span> Certified International Examination Faculty
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#d4af37]">✓</span> Small Batches (Maximum 12 Students)
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#d4af37]">✓</span> Daily Pronunciation &amp; Speech Lab Clinics
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#d4af37]">✓</span> Continuous Milestone Diagnostic Tracking
-                  </div>
-                </div>
+                <h2 className="mt-4 text-[16.5px] font-bold text-ink">{s.t}</h2>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{s.d}</p>
               </div>
+            );
+          })}
+        </div>
+      </section>
 
-              <div className="lg:col-span-5 bg-white/10 p-6 rounded-2xl border border-white/20 backdrop-blur-md text-center">
-                <p className="text-xs text-[#d4af37] font-bold uppercase tracking-wider mb-2">Want to evaluate your level?</p>
-                <h4 className="text-lg font-bold text-white mb-3">Schedule a Free Diagnostic Evaluation</h4>
-                <p className="text-xs text-slate-300 mb-6">
-                  Visit our Kammanahalli campus or attend an online evaluation session with a senior trainer today.
-                </p>
-                <Link
-                  href="/book"
-                  className="block w-full py-3 bg-[#d4af37] hover:bg-[#b89628] text-[#0a192f] font-black rounded-xl text-xs uppercase tracking-wider transition-colors shadow-lg"
-                >
-                  Book My Free Assessment Session
+      {/* Teams */}
+      <section className="section">
+        <div className="container-custom">
+          <div className="mb-12 max-w-2xl" data-reveal>
+            <p className="eyebrow">Faculty by programme</p>
+            <h2 className="h-section mt-4 text-ink">Specialists for every kind of learner.</h2>
+          </div>
+          <div className="space-y-8">
+            {TEAMS.map((tm, i) => {
+              const t = CATEGORY_THEME[tm.theme];
+              const flip = i % 2 === 1;
+              return (
+                <article key={tm.title} className="card grid overflow-hidden md:grid-cols-2" data-reveal>
+                  <div className={`relative min-h-64 overflow-hidden ${flip ? 'md:order-2' : ''}`}>
+                    <img src={tm.image} alt={`${tm.title} trainers`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <div className="absolute inset-0 opacity-40 mix-blend-multiply" style={{ background: themeGradient(t) }} />
+                    <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-2xl bg-white/90 shadow-lg backdrop-blur" style={{ color: t.from }}>
+                      <Icon name={tm.icon} className="h-6 w-6" />
+                    </span>
+                  </div>
+                  <div className="relative p-7 sm:p-10">
+                    <Rings className="-right-20 -top-20 h-56 w-56 text-brand-100" />
+                    <p className="text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: t.from }}>
+                      {tm.level}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-bold text-ink">{tm.title}</h3>
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{tm.text}</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {tm.areas.map((a) => (
+                        <span key={a} className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold" style={{ background: t.soft, color: t.ink }}>
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section-tight">
+        <div className="container-custom">
+          <div className="relative overflow-hidden rounded-[32px] p-8 text-white sm:p-12" style={{ background: themeGradient(theme) }}>
+            <Waves className="inset-0 h-full w-full text-white/10" />
+            <Laurel className="absolute -bottom-8 right-6 h-60 w-auto text-white/10" flip />
+            <div className="relative grid gap-6 md:grid-cols-3 md:items-center">
+              <div className="md:col-span-2">
+                <h2 className="text-3xl font-bold leading-tight">Meet a trainer before you join.</h2>
+                <p className="mt-3 max-w-xl text-white/85">Book a free counselling session — we&rsquo;ll assess your level and introduce you to the right batch.</p>
+              </div>
+              <div className="flex flex-col gap-3 md:items-end">
+                <CounsellingButton className="btn-gold" source="Trainers CTA">
+                  Book free counselling
+                </CounsellingButton>
+                <Link href="/courses" className="btn-ghost-light">
+                  Browse courses
                 </Link>
               </div>
             </div>

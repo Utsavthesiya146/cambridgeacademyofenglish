@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export const metadata: Metadata = {
   title: "Foreign Language Courses in Bangalore | Cambridge Academy of English",
@@ -9,16 +11,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
-      <section className="relative py-24 bg-primary text-white">
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-6">Foreign Language Classes in Bangalore</h1>
-          <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-slate-300 font-light max-w-2xl mx-auto">
-            We teach you the Best Foreign Language classes in Bangalore India | Online Foreign Language Courses in Bangalore and other cultures.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden min-h-screen">
+      <PageHero
+        eyebrow="Courses"
+        title="Foreign Language Classes"
+        highlight="in Bangalore"
+        intro="We teach you the Best Foreign Language classes in Bangalore India | Online Foreign Language Courses in Bangalore and other cultures."
+        crumbs={[{ label: "Courses", href: "/courses" }, { label: "Foreign Language Classes in Bangalore" }]}
+        theme={CATEGORY_THEME["foreign-languages"]}
+      />
       
       <section className="py-24 container-custom">
         <div className="flex flex-col lg:flex-row gap-10">
@@ -26,7 +27,7 @@ export default function Page() {
             <div className="bg-white p-6 md:p-10 rounded-2xl shadow-lg border border-slate-100">
               <div className="mb-10 rounded-xl overflow-hidden shadow-md">
                 <img 
-                  src="https://cambridgeacademyofenglish.com/storage/media/Foreign_Language_123.jpg" 
+                  src="/images/courses/course-french.jpg" 
                   alt="Foreign Language Online Courses in Bangalore" 
                   className="w-full h-auto object-cover"
                 />
@@ -48,43 +49,43 @@ export default function Page() {
                   <tbody className="text-slate-700">
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/french">French Classes</Link>
+                        <Link href="/courses/french-language">French Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of French Courses, Online French Learning Language, French Language Institute, French Learning Classes for students of all ages from beginners' level (A1) to advanced levels (C2).</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/learnSpanishlanguage">Spanish Classes</Link>
+                        <Link href="/courses/spanish-language">Spanish Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of Spanish Course, Spanish Classes in Bangalore, Spanish Classes near me, Spanish Language for students of all ages from beginners' level (A1) to advanced levels (C2).</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/germanlanguageclasses">German Classes</Link>
+                        <Link href="/courses/german-language">German Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of German Courses, German Language Course in Bangalore, German Language Course Near me, german classes in Bangalore for students of all ages from beginners' level (A1) to advanced levels (C2).</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/ChineseLanguage">Chinese Classes</Link>
+                        <Link href="/courses/chinese-mandarin-language">Chinese Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of Chinese Courses, Chinese Language Classes, Chinese Language Courses for students of all ages from beginners' level to advanced levels.</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/Japanese-language-in-bangalore">Japanese Classes</Link>
+                        <Link href="/courses/japanese-language">Japanese Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of Japanese Courses, Japanese Learning Classes near me, Japanese Course Online, Chinese classes near me for students of all ages from beginners' level (A1) to advanced levels (C2).</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/Korean-Language">Korean Classes</Link>
+                        <Link href="/contact">Korean Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of Korean Courses, Korean Language Courses, Korean Learning Classes Near Me for students of all ages from beginners' level (A1) to superior levels (C2).</td>
                     </tr>
                     <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
                       <td className="p-4 font-bold text-primary whitespace-nowrap">
-                        <Link href="/courses/Arabic-Language">Arabic Classes</Link>
+                        <Link href="/courses/arabic-language">Arabic Classes</Link>
                       </td>
                       <td className="p-4">Cambridge Academy of English Bangalore Provides a wide range of Arabic courses, Arabic Classes, Arabic Language Courses, Arabic Language Classes near me for students of all ages from beginners to advanced levels.</td>
                     </tr>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function LearnEnglishSpeakingCourseOnlinePage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">
@@ -38,7 +38,7 @@ export default function LearnEnglishSpeakingCourseOnlinePage() {
 
             <div className="mb-8">
               <img 
-                src="https://cambridgeacademyofenglish.com/storage/media/Capture.JPG" 
+                src="/images/courses/course-spoken-online.jpg" 
                 alt="Online English Speaking Course Bangalore" 
                 className="w-full h-auto rounded-lg shadow-md mb-8"
               />
@@ -62,7 +62,7 @@ export default function LearnEnglishSpeakingCourseOnlinePage() {
               </p>
 
               <h2 className="text-2xl font-bold mb-4">English Speaking Course in Bangalore | English Speaking Course Near Me</h2>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/Untitled-1.jpg" alt="English speaking classes" className="w-full h-auto rounded-lg mb-6" />
+              <img src="/images/course-online.jpg" alt="English speaking classes" className="w-full h-auto rounded-lg mb-6" />
 
               <h3 className="text-xl font-bold mb-3">Do you need to improve your English?</h3>
               <ul className="list-disc pl-6 mb-8 text-slate-700 space-y-2">
@@ -95,7 +95,7 @@ export default function LearnEnglishSpeakingCourseOnlinePage() {
               </p>
 
               <h2 className="text-2xl font-bold mb-4">Choose How You Want to Study</h2>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/12121.jpg" alt="Study Options" className="w-full h-auto rounded-lg mb-6" />
+              <img src="/images/course-spoken.jpg" alt="Study Options" className="w-full h-auto rounded-lg mb-6" />
 
               <h3 className="text-xl font-bold mb-3">Classroom, Online Teacher-Led Course</h3>
               <p className="text-lg text-slate-700 leading-relaxed mb-6">
@@ -103,7 +103,7 @@ export default function LearnEnglishSpeakingCourseOnlinePage() {
               </p>
 
               <h3 className="text-xl font-bold mb-3">One-to-One Online Tutoring Session</h3>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/4654.jpg" alt="Tutoring Session" className="w-full h-auto rounded-lg mb-6" />
+              <img src="/images/course-exam.jpg" alt="Tutoring Session" className="w-full h-auto rounded-lg mb-6" />
 
               <h2 className="text-2xl font-bold mb-4">Online English Speaking Course in Bangalore</h2>
               <p className="text-lg text-slate-700 leading-relaxed mb-6">
@@ -111,7 +111,7 @@ export default function LearnEnglishSpeakingCourseOnlinePage() {
               </p>
 
               <h3 className="text-xl font-bold mb-3">Self-access Course for Professionals</h3>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/25445.jpg" alt="Self Access Course" className="w-full h-auto rounded-lg mb-6" />
+              <img src="/images/course-cambridge.jpg" alt="Self Access Course" className="w-full h-auto rounded-lg mb-6" />
               <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 Inquire at your place and enhance your English Language skills also articulate sharply in a structured way in Your workplace. Which discretion extensive doors and create opportunities in your career.
               </p>

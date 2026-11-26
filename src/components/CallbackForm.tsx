@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { trackFormSubmission, trackCallbackRequest } from '@/lib/analytics';
+import Icon from '@/components/Icon';
 
 interface CallbackFormProps {
   initialCourse?: string;
@@ -57,7 +58,7 @@ export default function CallbackForm({
   if (status === 'success') {
     return (
       <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center text-emerald-900">
-        <span className="text-3xl">📞</span>
+        <Icon name="phone" className="h-8 w-8 text-crimson-600" />
         <h4 className="font-bold text-base mt-2">Callback Scheduled!</h4>
         <p className="text-xs text-emerald-700 mt-1">
           Our senior counsellor will call you on <strong>{phone}</strong> during {preferredTime}.
@@ -70,7 +71,7 @@ export default function CallbackForm({
     <form onSubmit={handleSubmit} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
       <div className="flex items-center gap-2 mb-2">
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-        <h4 className="text-sm font-bold text-[#0a192f] uppercase tracking-wider">
+        <h4 className="text-sm font-bold text-[#141c49] uppercase tracking-wider">
           Request an Instant Callback
         </h4>
       </div>
@@ -92,7 +93,7 @@ export default function CallbackForm({
           placeholder="Your Full Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0a192f]"
+          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#141c49]"
         />
       </div>
 
@@ -103,7 +104,7 @@ export default function CallbackForm({
           placeholder="Mobile Number"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0a192f]"
+          className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#141c49]"
         />
       </div>
 
@@ -112,7 +113,7 @@ export default function CallbackForm({
           <select
             value={preferredTime}
             onChange={(e) => setPreferredTime(e.target.value)}
-            className="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0a192f] bg-white text-slate-700"
+            className="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#141c49] bg-white text-slate-700"
           >
             <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
             <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
@@ -127,7 +128,7 @@ export default function CallbackForm({
             placeholder="Course Name"
             value={course}
             onChange={(e) => setCourse(e.target.value)}
-            className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#0a192f]"
+            className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#141c49]"
           />
         </div>
       </div>
@@ -139,7 +140,7 @@ export default function CallbackForm({
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full py-2.5 bg-[#0a192f] hover:bg-[#162447] text-white text-xs font-bold rounded-lg transition-colors shadow-sm disabled:opacity-50"
+        className="w-full py-2.5 bg-[#141c49] hover:bg-[#1c2661] text-white text-xs font-bold rounded-lg transition-colors shadow-sm disabled:opacity-50"
       >
         {status === 'loading' ? 'Scheduling...' : 'Request Callback'}
       </button>

@@ -157,7 +157,7 @@ export const COURSES_DATA: Record<string, CourseDetail> = {
     tagline: 'Immersive In-Person Speaking Practice at Our Kammanahalli Campus',
     heroImage: '/images/courses/course-spoken-offline.jpg',
     intro:
-      'Experience dynamic, face-to-face English fluency training at our state-of-the-art campus in Kammanahalli, Bangalore. Designed for learners who thrive in an immersive physical classroom, this course combines speech labs, live debates, roleplays, and interpersonal drills to banish fear and establish effortless verbal communication.',
+      'Experience dynamic, face-to-face English fluency training at our state-of-the-art campus in Kammanahalli, Bangalore. Designed for learners who thrive in an immersive physical classroom, this course combines practice sessions, live debates, roleplays, and interpersonal drills to banish fear and establish effortless verbal communication.',
     whoShouldJoin: [
       'Bangalore residents seeking face-to-face classroom interactions',
       'Job seekers targeting IT, customer success, and multinational corporate roles',
@@ -200,14 +200,14 @@ export const COURSES_DATA: Record<string, CourseDetail> = {
       },
     ],
     methodology:
-      'Immersive classroom training with speech lab audio sessions, video-recorded presentations for student self-review, and daily interactive round-table dialogues.',
+      'Immersive classroom training with practice session audio sessions, video-recorded presentations for student self-review, and daily interactive round-table dialogues.',
     mode: 'Classroom (Bangalore Campus)',
     duration: '4 to 12 Weeks (Weekday and Weekend Batches)',
     batchTimings: 'Morning (9:30 - 11:30 AM), Afternoon (2:00 - 4:00 PM), Evening (6:00 - 8:00 PM)',
     benefits: [
       'Prime location in Kammanahalli, Bangalore with modern facilities',
       'Direct personal mentoring and daily spoken correction',
-      'Campus library and dedicated multimedia speech lab access',
+      'Campus library and dedicated multimedia practice session access',
       'Recognized institutional certificate backed by 21 years of heritage',
     ],
     trainerInfo:
@@ -236,7 +236,7 @@ export const COURSES_DATA: Record<string, CourseDetail> = {
     ],
     metaTitle: 'Spoken English Classes in Bangalore | Kammanahalli Campus | Cambridge Academy',
     metaDescription:
-      'Top-rated spoken English classes in Kammanahalli, Bangalore. Classroom training with speech labs, debate practice, and interview preparation with 21 years of excellence.',
+      'Top-rated spoken English classes in Kammanahalli, Bangalore. Classroom training with practice sessions, debate practice, and interview preparation with 21 years of excellence.',
     keywords: [
       'spoken english classes in bangalore',
       'best english speaking institute kammanahalli',
@@ -254,7 +254,7 @@ export const COURSES_DATA: Record<string, CourseDetail> = {
     tagline: 'Master High-Level Fluency, Voice Modulation, Accent Neutralization, and Stage Presence',
     heroImage: '/images/courses/course-advanced-spoken.jpg',
     intro:
-      'Elevate your conversational English to executive and international standards. Designed for professionals, scholars, and ambitious speakers who already understand English but struggle with spontaneity, mother-tongue influence (MTI), vocabulary range, and presentation confidence. Our advanced speech lab provides rigorous practice in debate, impromptu speaking, and accent neutralization.',
+      'Elevate your conversational English to executive and international standards. Designed for professionals, scholars, and ambitious speakers who already understand English but struggle with spontaneity, mother-tongue influence (MTI), vocabulary range, and presentation confidence. Our advanced practice session provides rigorous practice in debate, impromptu speaking, and accent neutralization.',
     whoShouldJoin: [
       'Mid and senior-level corporate professionals leading client calls and international teams',
       'Aspirants preparing for high-stakes job interviews and leadership presentations',
@@ -1340,7 +1340,7 @@ export const COURSES_DATA: Record<string, CourseDetail> = {
       },
     ],
     methodology:
-      'Immersive, multi-sensory communicative learning with daily vocabulary clinics, speech lab audio exercises, and international peer interaction.',
+      'Immersive, multi-sensory communicative learning with daily vocabulary clinics, practice session audio exercises, and international peer interaction.',
     mode: 'Classroom (Bangalore Campus)',
     duration: '3 Months to 6 Months (Intensive full-time immersion)',
     batchTimings: 'Morning to Afternoon daily immersion schedule (Monday to Friday)',

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function IELTSCoachingPage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">
@@ -44,7 +44,7 @@ export default function IELTSCoachingPage() {
 
             <div className="mb-8">
               <img 
-                src="https://cambridgeacademyofenglish.com/storage/course/new.jpg" 
+                src="/images/courses/course-ielts.jpg" 
                 alt="ielts-coaching-in-bangalore" 
                 className="w-full h-auto rounded-lg shadow-md mb-8"
               />

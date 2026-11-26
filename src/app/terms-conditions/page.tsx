@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function TermsConditions() {
   return (
-    <div className="min-h-screen bg-slate-50 py-20">
+    <div className="min-h-screen py-20">
       <div className="container-custom max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
         <div className="mb-10 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight">Terms & Conditions</h1>

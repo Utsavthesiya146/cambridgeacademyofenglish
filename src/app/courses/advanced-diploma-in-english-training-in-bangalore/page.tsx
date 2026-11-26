@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { CATEGORY_THEME } from '@/data/site';
 
 export default function AdvancedDiplomaPage() {
   return (
     <>
-      <section className="text-block pt-12 pb-6 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold text-gray-800">Advanced Diploma Programs in English</h1>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Courses"
+        title="Advanced Diploma Programs"
+        highlight="in English"
+        crumbs={[{ label: "Courses", href: "/courses" }, { label: "Advanced Diploma Programs in English" }]}
+        theme={CATEGORY_THEME["foreign-nationals"]}
+      />
 
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-8">

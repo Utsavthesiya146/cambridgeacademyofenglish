@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '@/components/Icon';
 
 export const metadata = {
   title: 'Privacy Policy | Cambridge Academy of English',
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-slate-50 py-20">
+    <div className="min-h-screen py-20">
       <div className="container-custom max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
         <div className="mb-10 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight">Privacy Policy</h1>
@@ -87,17 +88,17 @@ export default function PrivacyPolicy() {
               <h3 className="text-xl font-bold text-primary mb-4 relative z-10">Cambridge Academy of English</h3>
               <div className="space-y-3 relative z-10 text-slate-700">
                 <p className="flex items-start gap-3">
-                  <span className="mt-1 text-accent">📍</span>
+                  <Icon name="map-pin" className="mt-1 h-4 w-4 shrink-0 text-crimson-600" />
                   <span>Kammanahalli, Bangalore, India</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <span className="text-accent">✉️</span>
+                  <Icon name="mail" className="h-4 w-4 shrink-0 text-crimson-600" />
                   <span>
                     Email: <a href="mailto:info@cambridgeacademyofenglish.com" className="text-primary hover:text-accent font-medium transition-colors">info@cambridgeacademyofenglish.com</a>
                   </span>
                 </p>
                 <p className="flex items-start gap-3">
-                  <span className="mt-1 text-accent">📞</span>
+                  <Icon name="phone" className="mt-1 h-4 w-4 shrink-0 text-crimson-600" />
                   <span className="flex flex-col">
                     <span>Phone:</span>
                     <span className="font-medium">080-40943580, 8970506004, 9620806004</span>

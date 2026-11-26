@@ -180,11 +180,11 @@ Cambridge Academy of English Admissions Automation
   <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;">
     <!-- HEADER -->
     <tr>
-      <td style="background-color: #0a192f; padding: 24px 32px; text-align: left; border-bottom: 3px solid #d4af37;">
+      <td style="background-color: #141c49; padding: 24px 32px; text-align: left; border-bottom: 3px solid #c9a45c;">
         <h1 style="color: #ffffff; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px;">
           Cambridge Academy of English
         </h1>
-        <p style="color: #d4af37; margin: 4px 0 0 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+        <p style="color: #c9a45c; margin: 4px 0 0 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
           Admissions Desk Notification &bull; ${formType}
         </p>
       </td>
@@ -193,8 +193,8 @@ Cambridge Academy of English Admissions Automation
     <!-- LEAD ALERT BANNER -->
     <tr>
       <td style="padding: 24px 32px 12px 32px;">
-        <div style="background-color: #f8fafc; border-left: 4px solid #0a192f; padding: 14px 18px; border-radius: 4px;">
-          <p style="margin: 0; font-size: 15px; font-weight: 700; color: #0a192f;">
+        <div style="background-color: #f8fafc; border-left: 4px solid #141c49; padding: 14px 18px; border-radius: 4px;">
+          <p style="margin: 0; font-size: 15px; font-weight: 700; color: #141c49;">
             New Candidate: <span style="color: #1e40af;">${payload.name}</span>
           </p>
           <p style="margin: 4px 0 0 0; font-size: 13px; color: #64748b;">

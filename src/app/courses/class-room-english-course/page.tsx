@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ClassRoomEnglishCoursePage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">
@@ -38,7 +38,7 @@ export default function ClassRoomEnglishCoursePage() {
 
             <div className="mb-8">
               <img 
-                src="https://cambridgeacademyofenglish.com/storage/media/ideas-class-isnt-preparing-students-workforce.jpg" 
+                src="/images/courses/course-spoken-offline.jpg" 
                 alt="Best Spoken English Course" 
                 className="w-full h-auto rounded-lg shadow-md mb-8"
               />
@@ -61,13 +61,13 @@ export default function ClassRoomEnglishCoursePage() {
               </ul>
 
               <h2 className="text-2xl font-bold mb-4">Learning English Speaking Course with Professionals</h2>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/undraw_google_docs_jf93.png" alt="Learning English Speaking Course" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
+              <img src="/images/course-online.jpg" alt="Learning English Speaking Course" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
               <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 We aim to help you Learn English speaking so you can speak English fluently. Improve your <strong>Spoken English Training in Bangalore</strong>.
               </p>
 
               <h2 className="text-2xl font-bold mb-4">Steps to Learning English speaking</h2>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/cambridge_academy1.png" alt="Steps to Learning English speaking" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
+              <img src="/images/hero.jpg" alt="Steps to Learning English speaking" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
               <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 To become a well-spoken English speaker, you would like to examine and master Reading, Listening, and Speaking. English Speaking Course Near Me At Cambridge Academy of English, the lessons are structured to provide you with study in all three fields at the same time.
               </p>
@@ -104,7 +104,7 @@ export default function ClassRoomEnglishCoursePage() {
               <p className="text-lg text-slate-700 leading-relaxed mb-6">
                 Take Our Free Level test and English free Classes, At Cambridge Academy Of English.
               </p>
-              <img src="https://cambridgeacademyofenglish.com/storage/media/undraw_accept_tasks_po1c.png" alt="Free Level test" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
+              <img src="/images/course-exam.jpg" alt="Free Level test" className="w-full h-auto rounded-lg mb-6 max-w-md mx-auto" />
               <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 You will receive your <strong>results immediately</strong>. Then you can choose the course that is perfect for you.
               </p>
@@ -156,7 +156,7 @@ export default function ClassRoomEnglishCoursePage() {
                       </td>
                     </tr>
                     <tr className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4"><strong><a href="/courses/Diploma-in-English-Language" className="text-primary hover:text-accent">Diploma in English Language</a></strong></td>
+                      <td className="px-6 py-4"><strong><a href="/courses/diploma-in-english-language" className="text-primary hover:text-accent">Diploma in English Language</a></strong></td>
                       <td className="px-6 py-4 text-slate-600 text-sm leading-relaxed">
                         A diploma in English is a full-time <strong>Diploma course in the English Language</strong>. The duration of this course is 6 Months. Candidates who have completed 10+2 (12th examination) or equivalent examination from a recognized board with a minimum of 50% of marks are eligible to apply.
                       </td>

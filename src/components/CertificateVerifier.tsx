@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Icon from '@/components/Icon';
 
 interface VerificationData {
   status: 'VALID' | 'NOT_FOUND' | 'REVOKED' | 'INVALID';
@@ -65,14 +66,14 @@ export default function CertificateVerifier() {
             value={certNumber}
             onChange={(e) => setCertNumber(e.target.value)}
             placeholder="Enter Certificate No. (e.g. CAE/2024/00123)"
-            className="w-full px-4 py-3.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20 transition-all font-mono text-sm text-slate-900 placeholder:text-slate-400"
+            className="w-full px-4 py-3.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-[#c9a45c] focus:ring-2 focus:ring-[#c9a45c]/20 transition-all font-mono text-sm text-slate-900 placeholder:text-slate-400"
             disabled={loading}
           />
         </div>
         <button
           type="submit"
           disabled={loading || !certNumber.trim()}
-          className="px-8 py-3.5 bg-[#0a192f] hover:bg-[#132a4a] text-white font-bold text-sm rounded-xl shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap"
+          className="px-8 py-3.5 bg-[#141c49] hover:bg-[#132a4a] text-white font-bold text-sm rounded-xl shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap"
         >
           {loading ? (
             <>
@@ -81,7 +82,7 @@ export default function CertificateVerifier() {
             </>
           ) : (
             <>
-              <span>🔍</span>
+              <span><Icon name="sparkle" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /></span>
               <span>Verify Certificate</span>
             </>
           )}
@@ -90,7 +91,7 @@ export default function CertificateVerifier() {
 
       {error && (
         <div className="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold animate-fade-in">
-          ⚠️ {error}
+          <Icon name="shield" className="inline-block h-[1.1em] w-[1.1em] align-[-0.15em]" /> {error}
         </div>
       )}
 
@@ -159,7 +160,7 @@ export default function CertificateVerifier() {
                   <span className="block text-emerald-800 font-semibold uppercase tracking-wider text-[10px]">
                     Issuing Authority
                   </span>
-                  <span className="font-bold text-[#0a192f] text-sm">
+                  <span className="font-bold text-[#141c49] text-sm">
                     {result.issuingInstitution || 'Cambridge Academy of English, Bangalore'}
                   </span>
                 </div>

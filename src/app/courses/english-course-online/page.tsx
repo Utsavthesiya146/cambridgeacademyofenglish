@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function EnglishCourseOnlinePage() {
   return (
-    <div className="overflow-hidden bg-slate-50 min-h-screen">
+    <div className="overflow-hidden min-h-screen">
       
       {/* Breadcrumb Section */}
       <section className="bg-slate-100 py-4 border-b border-slate-200">

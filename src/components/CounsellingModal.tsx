@@ -1,48 +1,99 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import EnquiryForm from './EnquiryForm';
+import Icon from './Icon';
+import { SITE } from '@/data/site';
 
 export default function CounsellingModal() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [targetCourse, setTargetCourse] = useState('Spoken English Offline (Classroom)');
+  const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
     const handleOpen = (e: Event) => {
-      const customEvent = e as CustomEvent<{ course?: string }>;
-      if (customEvent.detail && customEvent.detail.course) {
-        setTargetCourse(customEvent.detail.course);
-      }
-      setIsOpen(true);
+      const detail = (e as CustomEvent<{ course?: string }>).detail;
+      if (detail?.course) setTargetCourse(detail.course);
+      setFormKey((k) => k + 1);
+      setMounted(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
     };
-
     window.addEventListener('open-counselling-modal', handleOpen);
     return () => window.removeEventListener('open-counselling-modal', handleOpen);
   }, []);
 
-  if (!isOpen) return null;
+  const close = () => {
+    setVisible(false);
+    setTimeout(() => setMounted(false), 380);
+  };
+
+  useEffect(() => {
+    if (!mounted) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mounted]);
+
+  if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label="Book a free counselling session">
       <div
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl p-6 md:p-8 border border-slate-100"
-        onClick={(e) => e.stopPropagation()}
+        onClick={close}
+        className={`absolute inset-0 bg-brand-950/60 backdrop-blur-md transition-opacity duration-400 ${visible ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <div
+        className={`relative grid max-h-[92dvh] w-full max-w-4xl overflow-hidden rounded-t-[28px] bg-white shadow-2xl transition-all duration-500 ease-(--ease-out-expo) sm:rounded-[28px] md:grid-cols-5 ${
+          visible ? 'translate-y-0 opacity-100 sm:scale-100' : 'translate-y-10 opacity-0 sm:translate-y-4 sm:scale-[0.97]'
+        }`}
       >
-        <button
-          onClick={() => setIsOpen(false)}
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 flex items-center justify-center text-lg font-bold transition-colors z-10"
-          aria-label="Close modal"
-        >
-          ✕
-        </button>
+        {/* Side panel */}
+        <div className="relative hidden overflow-hidden bg-brand-900 p-8 text-white md:col-span-2 md:flex md:flex-col">
+          <img src="/images/hero-classroom.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-900/40 via-brand-900/80 to-brand-950" />
+          <div className="relative">
+            <img src="/images/logo.png" alt="" className="h-12 w-auto rounded-lg bg-white px-2 py-1.5" />
+            <p className="mt-8 text-2xl font-bold leading-snug">A 20-minute conversation can save you months.</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-brand-100">
+              Tell us your goal — a counsellor will check your level and recommend the right course and batch.
+            </p>
+          </div>
+          <ul className="relative mt-auto space-y-3 pt-8 text-[14px] text-brand-100">
+            {['Free, no obligation', 'Classroom or online batches', 'Morning, evening & weekend timings'].map((t) => (
+              <li key={t} className="flex items-center gap-2.5">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-gold-500 text-brand-950">
+                  <Icon name="check" className="h-3 w-3" strokeWidth={3} />
+                </span>
+                {t}
+              </li>
+            ))}
+            <li className="flex items-center gap-2.5 pt-2 font-semibold text-white">
+              <Icon name="phone" className="h-4 w-4 text-gold-300" /> {SITE.phones[0].label}
+            </li>
+          </ul>
+        </div>
 
-        <EnquiryForm
-          initialCourse={targetCourse}
-          source="Counselling Popup Modal"
-          compact={false}
-        />
+        {/* Form */}
+        <div className="overflow-y-auto overscroll-contain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 md:col-span-3">
+          <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line sm:hidden" />
+          <EnquiryForm key={formKey} initialCourse={targetCourse} source="Counselling Popup Modal" />
+        </div>
+
+        <button
+          type="button"
+          onClick={close}
+          className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-paper text-ink transition-all duration-300 hover:rotate-90 hover:bg-brand-50"
+          aria-label="Close"
+        >
+          <Icon name="close" className="h-5 w-5" strokeWidth={2} />
+        </button>
       </div>
     </div>
   );
 }
-

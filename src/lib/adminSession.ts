@@ -10,6 +10,8 @@ export interface SessionPayload {
   iat: number;
   exp: number;
   jti: string;
+  /** 1 when the session row was stored in MySQL (enables server-side revocation). */
+  p?: number;
 }
 
 /**
@@ -108,19 +110,10 @@ export async function createSessionToken(): Promise<string | null> {
   const jti = crypto.randomBytes(16).toString('hex');
   const exp = now + SESSION_DURATION_SECONDS;
 
-  const payload: SessionPayload = {
-    sub: 'admin',
-    iat: now,
-    exp,
-    jti,
-  };
-
-  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const signature = crypto.createHmac('sha256', signingKey).update(encodedPayload).digest();
-  const encodedSignature = signature.toString('base64url');
-  const token = `${encodedPayload}.${encodedSignature}`;
-
-  // If MySQL is configured, persist the active session record for server-side revocation tracking
+  // If MySQL is configured, persist the session for server-side revocation.
+  // If the database is unreachable, fall back to a signed-only session instead
+  // of issuing a token that every later request would reject.
+  let persisted = false;
   if (process.env.DATABASE_URL) {
     try {
       await prisma.adminSession.create({
@@ -129,10 +122,24 @@ export async function createSessionToken(): Promise<string | null> {
           expiresAt: new Date(exp * 1000),
         },
       });
+      persisted = true;
     } catch (err) {
-      console.error('[Session] Failed to persist session to MySQL database:', err);
+      console.error('[Session] Failed to persist session to MySQL database (using signed-only session):', err);
     }
   }
+
+  const payload: SessionPayload = {
+    sub: 'admin',
+    iat: now,
+    exp,
+    jti,
+    ...(persisted ? { p: 1 } : {}),
+  };
+
+  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const signature = crypto.createHmac('sha256', signingKey).update(encodedPayload).digest();
+  const encodedSignature = signature.toString('base64url');
+  const token = `${encodedPayload}.${encodedSignature}`;
 
   return token;
 }
@@ -250,7 +257,17 @@ export function verifyCsrfOrigin(req: NextRequest): boolean {
 
   const origin = req.headers.get('origin');
   const referer = req.headers.get('referer');
-  const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
+  // Proxies (Vercel, Hostinger, Cloudflare) may send a comma-separated list
+  // and/or include default ports — normalise every candidate host.
+  const norm = (h: string) => h.trim().toLowerCase().replace(/:(80|443)$/, '');
+  const hosts = new Set(
+    [req.headers.get('x-forwarded-host'), req.headers.get('host'), req.nextUrl?.host]
+      .filter((h): h is string => !!h)
+      .flatMap((h) => h.split(','))
+      .map(norm)
+      .filter(Boolean)
+  );
+  const host = hosts.size ? [...hosts].join(', ') : null;
 
   // Strict enforcement: For mutations, reject if BOTH Origin and Referer are missing
   if (!origin && !referer) {
@@ -266,7 +283,7 @@ export function verifyCsrfOrigin(req: NextRequest): boolean {
   if (origin) {
     try {
       const originUrl = new URL(origin);
-      if (originUrl.host !== host) {
+      if (!hosts.has(norm(originUrl.host))) {
         console.warn(`[Security] CSRF origin mismatch: Origin ${originUrl.host} vs Host ${host}`);
         return false;
       }
@@ -276,7 +293,7 @@ export function verifyCsrfOrigin(req: NextRequest): boolean {
   } else if (referer) {
     try {
       const refererUrl = new URL(referer);
-      if (refererUrl.host !== host) {
+      if (!hosts.has(norm(refererUrl.host))) {
         console.warn(`[Security] CSRF referer mismatch: Referer ${refererUrl.host} vs Host ${host}`);
         return false;
       }
@@ -327,8 +344,8 @@ export async function isAuthorizedAdminSession(
 
   const jti = verification.payload.jti;
 
-  // 5. If MySQL is connected, verify session is active in database and not revoked
-  if (process.env.DATABASE_URL) {
+  // 5. If this session was stored in MySQL, verify it is active and not revoked
+  if (process.env.DATABASE_URL && verification.payload.p === 1) {
     try {
       const record = await prisma.adminSession.findUnique({
         where: { jti },
