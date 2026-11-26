@@ -191,7 +191,7 @@ export default function CoursesDirectoryPage() {
                     {/* Highlights bullet points */}
                     <div className="mt-4 pt-4 border-t border-slate-100 space-y-1.5">
                       {c.benefits.slice(0, 2).map((b, bIdx) => (
-                        <p key={bIdx} className="text-[11px] text-slate-500 flex items-center gap-1.5 truncate">
+                        <p key={bIdx} className="text-[11px] text-slate-500 flex items-start gap-1.5 leading-snug">
                           <span className="text-emerald-500 font-bold">✓</span>
                           <span>{b}</span>
                         </p>

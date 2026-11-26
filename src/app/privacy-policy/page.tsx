@@ -93,7 +93,7 @@ export default function PrivacyPolicy() {
                 </p>
                 <p className="flex items-center gap-3">
                   <Icon name="mail" className="h-4 w-4 shrink-0 text-crimson-600" />
-                  <span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
                     Email: <a href="mailto:info@cambridgeacademyofenglish.com" className="text-primary hover:text-accent font-medium transition-colors">info@cambridgeacademyofenglish.com</a>
                   </span>
                 </p>

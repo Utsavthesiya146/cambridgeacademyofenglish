@@ -96,7 +96,7 @@ export default function RootLayout({
         <OrganizationSchema />
         <GoogleAnalytics />
       </head>
-      <body className="min-h-screen flex flex-col font-sans overflow-x-hidden text-ink antialiased">
+      <body className="min-h-screen flex flex-col font-sans overflow-x-clip text-ink antialiased">
         <SiteChrome>
           <Header />
           <main className="flex-grow">{children}</main>

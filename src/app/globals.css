@@ -149,6 +149,11 @@
 
   main, footer { overflow-x: clip; }
 
+  /* No page may ever slide sideways on a phone: clip (unlike hidden) cannot
+     be scrolled even by scripts, and it keeps the sticky header working. */
+  html, body { overflow-x: clip; max-width: 100%; }
+  main section { overflow-x: clip; }
+
   button, [role="button"] { cursor: pointer; }
 }
 
@@ -354,22 +359,30 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--page-from) 16%, transparent) 1px, transparent 0) 0 0 / 24px 24px,
-    linear-gradient(180deg, color-mix(in srgb, var(--page-soft) 70%, #fbfaf7) 0%, #fbfaf7 45%, color-mix(in srgb, var(--page-soft) 55%, #fbfaf7) 100%);
+    /* dot grid + fine diagonal weave in the page colours */
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--page-from) 26%, transparent) 1.2px, transparent 0) 0 0 / 22px 22px,
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--page-to) 9%, transparent) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--page-from) 6%, transparent) 0 1px, transparent 1px 13px),
+    /* colour pools: page colour, its partner, brand gold and crimson */
+    radial-gradient(65% 42% at 0% 4%, color-mix(in srgb, var(--page-from) 26%, transparent), transparent 72%),
+    radial-gradient(60% 40% at 100% 28%, color-mix(in srgb, var(--page-to) 26%, transparent), transparent 72%),
+    radial-gradient(65% 42% at 12% 72%, rgb(201 164 92 / 0.30), transparent 72%),
+    radial-gradient(55% 38% at 100% 100%, rgb(210 35 42 / 0.14), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--page-soft) 92%, #ffffff) 0%, color-mix(in srgb, var(--page-soft) 62%, #fbfaf7) 50%, color-mix(in srgb, var(--page-soft) 92%, #ffffff) 100%);
   transition: background 0.8s var(--ease-soft);
 }
 .page-backdrop::after {
-  /* fade the dots towards the centre so text stays clean */
+  /* soften the pattern a little behind the middle so text stays easy to read */
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 45%, #fbfaf7 30%, transparent 80%);
+  background: radial-gradient(ellipse 75% 60% at 50% 45%, rgb(251 250 247 / 0.42) 20%, transparent 80%);
 }
 .page-blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(80px);
-  opacity: 0.28;
+  opacity: 0.4;
   will-change: transform;
 }
 .page-blob-a { width: 42vw; height: 42vw; left: -12vw; top: 8vh; background: var(--page-from); animation: drift-a 26s ease-in-out infinite; }
@@ -384,7 +397,7 @@
   50% { transform: translate3d(-7vw, -6vh, 0) scale(0.9); }
 }
 @media (max-width: 640px) {
-  .page-blob { filter: blur(50px); opacity: 0.22; }
+  .page-blob { filter: blur(50px); opacity: 0.34; }
   .page-blob-a { width: 80vw; height: 80vw; }
   .page-blob-b { width: 70vw; height: 70vw; }
 }

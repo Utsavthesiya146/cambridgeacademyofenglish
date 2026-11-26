@@ -349,7 +349,11 @@ export function CourseExplorer({ categories }: { categories: CourseCategory[] })
   const select = (i: number) => {
     setActive(i);
     const btn = tabsRef.current?.children[i] as HTMLElement | undefined;
-    btn?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    // Scroll only the tab strip. scrollIntoView would also drag the whole page sideways on phones.
+    const strip = tabsRef.current;
+    if (btn && strip) {
+      strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
+    }
   };
 
   return (
