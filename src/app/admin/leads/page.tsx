@@ -278,19 +278,23 @@ export default function AdminDashboardPage() {
 
   const exportCSV = () => {
     if (!leads.length) return;
-    const headers = ['ID', 'Date', 'Type', 'Name', 'Phone', 'Email', 'Course', 'Mode', 'Status', 'Message', 'Notes'];
+    const headers = ['ID', 'Date', 'Type', 'Source', 'Name', 'Phone', 'Email', 'Course', 'Mode', 'Preferred Time', 'Status', 'Page URL', 'Message', 'Notes'];
+    const esc = (v?: string) => `"${(v || '').replace(/"/g, '""')}"`;
     const rows = leads.map((l) => [
-      `"${l.id}"`,
-      `"${new Date(l.createdAt).toLocaleString('en-IN')}"`,
-      `"${l.type}"`,
-      `"${l.name.replace(/"/g, '""')}"`,
-      `"${l.phone}"`,
-      `"${l.email || ''}"`,
-      `"${l.course}"`,
-      `"${l.learningMode || ''}"`,
-      `"${l.status}"`,
-      `"${(l.message || '').replace(/"/g, '""')}"`,
-      `"${(l.notes || '').replace(/"/g, '""')}"`,
+      esc(l.id),
+      esc(new Date(l.createdAt).toLocaleString('en-IN')),
+      esc(l.type),
+      esc(l.leadSource || 'Website'),
+      esc(l.name),
+      esc(l.phone),
+      esc(l.email),
+      esc(l.course),
+      esc(l.learningMode),
+      esc(l.preferredTime),
+      esc(l.status),
+      esc(l.pageUrl),
+      esc(l.message),
+      esc(l.notes),
     ]);
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
@@ -310,7 +314,9 @@ export default function AdminDashboardPage() {
       l.name.toLowerCase().includes(q) ||
       l.phone.toLowerCase().includes(q) ||
       (l.email && l.email.toLowerCase().includes(q)) ||
-      l.course.toLowerCase().includes(q);
+      l.course.toLowerCase().includes(q) ||
+      (l.leadSource && l.leadSource.toLowerCase().includes(q)) ||
+      (l.message && l.message.toLowerCase().includes(q));
     return matchesStatus && matchesQuery;
   });
 
@@ -562,13 +568,18 @@ export default function AdminDashboardPage() {
                                 <span className="block text-[10px] text-slate-400 font-normal uppercase tracking-wider mt-0.5">
                                   {lead.type} &bull; {lead.learningMode || 'Offline'}
                                 </span>
+                                {lead.leadSource && (
+                                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 text-[10px] font-medium text-slate-600">
+                                    {lead.leadSource}
+                                  </span>
+                                )}
                               </td>
                               <td className="py-4 px-4">
                                 <a href={`tel:${lead.phone}`} className="font-semibold text-slate-700 hover:text-[#141c49]">
                                   {lead.phone}
                                 </a>
                                 {lead.email && (
-                                  <span className="block text-[10px] text-slate-400 truncate max-w-[150px]">
+                                  <span className="block text-[10px] text-slate-500 break-all max-w-[180px]">
                                     {lead.email}
                                   </span>
                                 )}
@@ -578,6 +589,11 @@ export default function AdminDashboardPage() {
                                 <span className="block text-[10px] text-slate-400">
                                   Timing: {lead.preferredTime || 'Anytime'}
                                 </span>
+                                {lead.pageUrl && (
+                                  <span className="block text-[10px] text-slate-400 truncate max-w-[200px]" title={lead.pageUrl}>
+                                    Page: {lead.pageUrl.replace(/^https?:\/\/[^/]+/, '') || '/'}
+                                  </span>
+                                )}
                               </td>
                               <td className="py-4 px-4 text-slate-500 whitespace-nowrap text-[11px]">
                                 {new Date(lead.createdAt).toLocaleDateString('en-IN', {
@@ -601,10 +617,10 @@ export default function AdminDashboardPage() {
                                   <option value="Converted">Converted</option>
                                 </select>
                               </td>
-                              <td className="py-4 px-4 max-w-xs">
+                              <td className="py-4 px-4 max-w-sm">
                                 {lead.message && (
-                                  <p className="text-[11px] text-slate-600 italic line-clamp-2 mb-1">
-                                    &ldquo;{lead.message}&rdquo;
+                                  <p className="text-[11px] text-slate-700 whitespace-pre-line mb-1.5 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+                                    {lead.message}
                                   </p>
                                 )}
                                 <input

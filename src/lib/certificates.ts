@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { prisma } from './prisma';
+import { prisma, ensureDatabaseSchema } from './prisma';
 
 export interface CertificateRecord {
   id: string;
@@ -102,6 +102,7 @@ export async function verifyCertificate(rawCertNumber: string): Promise<Verifica
   // 1. Check MySQL via Prisma if DATABASE_URL configured
   if (process.env.DATABASE_URL) {
     try {
+      await ensureDatabaseSchema();
       const record = await prisma.certificate.findUnique({
         where: { certificateNumber: cleanNumber },
       });
@@ -187,6 +188,7 @@ export async function getAllCertificates(searchQuery?: string): Promise<Certific
 
   if (process.env.DATABASE_URL) {
     try {
+      await ensureDatabaseSchema();
       const records = await prisma.certificate.findMany({
         where: query
           ? {
@@ -273,6 +275,7 @@ export async function createCertificate(data: {
   // 1. MySQL
   if (process.env.DATABASE_URL) {
     try {
+      await ensureDatabaseSchema();
       const created = await prisma.certificate.create({
         data: {
           id,
@@ -318,6 +321,7 @@ export async function updateCertificate(
 
   if (process.env.DATABASE_URL) {
     try {
+      await ensureDatabaseSchema();
       await prisma.certificate.update({
         where: { id },
         data: {

@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from './prisma';
+import { prisma, ensureDatabaseSchema } from './prisma';
 
 export const ADMIN_COOKIE_NAME = 'cae_admin_session';
 export const SESSION_DURATION_SECONDS = 8 * 60 * 60; // 8 hours
@@ -116,6 +116,7 @@ export async function createSessionToken(): Promise<string | null> {
   let persisted = false;
   if (process.env.DATABASE_URL) {
     try {
+      await ensureDatabaseSchema();
       await prisma.adminSession.create({
         data: {
           jti,

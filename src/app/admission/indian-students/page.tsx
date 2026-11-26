@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from '@/components/PageHero';
+import AdmissionApplicationForm from '@/components/AdmissionApplicationForm';
 import { CATEGORY_THEME } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -21,86 +22,9 @@ export default function Page() {
 
       <div className="container-custom max-w-4xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8 md:p-12">
-          <form action="/contact" method="GET" className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Course Selected *</label>
-                <select className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
-                  <option value="">Select a Course</option>
-                  <option value="English courses">English courses</option>
-                  <option value="Diploma in ELT">Diploma in ELT</option>
-                  <option value="Advanced Diploma">Advanced Diploma</option>
-                  <option value="TKT">TKT</option>
-                  <option value="TEFL">TEFL</option>
-                  <option value="Foreign language">Foreign language</option>
-                  <option value="Exam Preparation">Exam Preparation</option>
-                  <option value="OET">OET</option>
-                </select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Name *</label>
-                <input type="text" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Your full name" required />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Surname</label>
-                <input type="text" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Your surname" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Permanent Address *</label>
-                <input type="text" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Your address" required />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Phone</label>
-                <input type="tel" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Phone number" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Email Address *</label>
-                <input type="email" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Your email" required />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Date of Birth</label>
-                <input type="date" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Age</label>
-                <input type="number" className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Your age" />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Sex</label>
-                <select className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
-                  <option value="">Select gender</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700">Educational Background</label>
-                <textarea className="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" rows={3} placeholder="Please provide your educational background"></textarea>
-              </div>
-            </div>
-
-            <div className="pt-4 flex justify-end">
-              <button type="submit" className="py-4 px-10 bg-primary text-white rounded-xl font-bold text-lg hover:bg-accent transition-all duration-300 shadow-lg hover:shadow-xl">
-                Submit Application
-              </button>
-            </div>
-          </form>
+          <AdmissionApplicationForm variant="indian" />
         </div>
       </div>
     </div>
   );
 }
-

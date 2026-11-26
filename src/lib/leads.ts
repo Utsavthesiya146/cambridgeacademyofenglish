@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { prisma } from './prisma';
+import { prisma, ensureDatabaseSchema } from './prisma';
 import { sendAdmissionsNotification } from './emailService';
 
 export interface Lead {
@@ -32,6 +32,7 @@ export async function getAllLeads(): Promise<Lead[]> {
   }
 
   try {
+    await ensureDatabaseSchema();
     const records = await prisma.lead.findMany({
       orderBy: { createdAt: 'desc' },
     });
@@ -138,6 +139,7 @@ export async function saveLead(data: {
   let dbSaved = false;
 
   if (process.env.DATABASE_URL?.trim()) {
+    await ensureDatabaseSchema();
     // Duplicate lead throttle check (same phone + same course within 2 minutes)
     try {
       const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000);
@@ -213,6 +215,7 @@ export async function updateLead(id: string, updates: {
   }
 
   try {
+    await ensureDatabaseSchema();
     await prisma.lead.update({
       where: { id },
       data: {

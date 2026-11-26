@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
+import EnquiryForm from '@/components/EnquiryForm';
 import { CATEGORY_THEME } from '@/data/site';
 
 export default function AdvancedDiplomaPage() {
@@ -163,31 +164,8 @@ export default function AdvancedDiplomaPage() {
               </div>
             </section>
 
-            <section className="bg-red-50 p-6 rounded-lg border border-red-100">
-              <h3 className="text-xl font-bold text-red-800 mb-4">Book this Course</h3>
-              <form action="/contact" method="GET" className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Choose the mode of Class</label>
-                  <select className="w-full border border-gray-300 p-2 rounded focus:ring-red-500 focus:border-red-500">
-                    <option value="online">Online</option>
-                    <option value="offline">Offline</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">When would you like to start</label>
-                  <input type="date" className="w-full border border-gray-300 p-2 rounded focus:ring-red-500 focus:border-red-500" />
-                </div>
-                <div className="pt-4">
-                  <button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded transition duration-300">
-                    Proceed With Payment
-                  </button>
-                </div>
-                <div className="text-center mt-2">
-                  <Link href="/contact" className="text-blue-600 hover:underline font-medium">
-                    Contact Us
-                  </Link>
-                </div>
-              </form>
+            <section className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <EnquiryForm initialCourse="Master Diploma in English Language" source="Advanced Diploma Course Page" compact />
             </section>
           </div>
         </div>
