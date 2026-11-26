@@ -30,12 +30,15 @@ export default function CounsellingModal() {
 
   useEffect(() => {
     if (!mounted) return;
-    const prev = document.documentElement.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    const prevBody = document.body.style.overflow;
     document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
     window.addEventListener('keydown', onKey);
     return () => {
-      document.documentElement.style.overflow = prev;
+      document.documentElement.style.overflow = prevHtml;
+      document.body.style.overflow = prevBody;
       window.removeEventListener('keydown', onKey);
     };
   }, [mounted]);
@@ -49,12 +52,12 @@ export default function CounsellingModal() {
         className={`absolute inset-0 bg-brand-950/60 backdrop-blur-md transition-opacity duration-400 ${visible ? 'opacity-100' : 'opacity-0'}`}
       />
       <div
-        className={`relative grid max-h-[92dvh] w-full max-w-4xl overflow-hidden rounded-t-[28px] bg-white shadow-2xl transition-all duration-500 ease-(--ease-out-expo) sm:rounded-[28px] md:grid-cols-5 ${
+        className={`relative flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl transition-all duration-500 ease-(--ease-out-expo) sm:rounded-[28px] md:flex-row ${
           visible ? 'translate-y-0 opacity-100 sm:scale-100' : 'translate-y-10 opacity-0 sm:translate-y-4 sm:scale-[0.97]'
         }`}
       >
         {/* Side panel */}
-        <div className="relative hidden overflow-hidden bg-brand-900 p-8 text-white md:col-span-2 md:flex md:flex-col">
+        <div className="relative hidden overflow-hidden bg-brand-900 p-8 text-white md:flex md:w-2/5 md:shrink-0 md:flex-col">
           <img src="/images/hero-classroom.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-900/40 via-brand-900/80 to-brand-950" />
           <div className="relative">
@@ -80,7 +83,7 @@ export default function CounsellingModal() {
         </div>
 
         {/* Form */}
-        <div className="overflow-y-auto overscroll-contain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 md:col-span-3">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y p-6 pt-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] [-webkit-overflow-scrolling:touch] sm:p-8 md:w-3/5 md:max-h-[90dvh]">
           <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line sm:hidden" />
           <EnquiryForm key={formKey} initialCourse={targetCourse} source="Counselling Popup Modal" />
         </div>
@@ -88,7 +91,7 @@ export default function CounsellingModal() {
         <button
           type="button"
           onClick={close}
-          className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-paper text-ink transition-all duration-300 hover:rotate-90 hover:bg-brand-50"
+          className="absolute right-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-full border border-line/60 bg-paper text-ink shadow-sm transition-all duration-300 hover:rotate-90 hover:bg-brand-50"
           aria-label="Close"
         >
           <Icon name="close" className="h-5 w-5" strokeWidth={2} />
