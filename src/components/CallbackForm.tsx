@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { trackFormSubmission, trackCallbackRequest } from '@/lib/analytics';
+import { trackFormSubmission, trackCallbackRequest, trackWhatsAppClick } from '@/lib/analytics';
+import { buildWhatsAppEnquiryUrl } from '@/lib/counselling';
 import Icon from '@/components/Icon';
 
 interface CallbackFormProps {
@@ -134,7 +135,23 @@ export default function CallbackForm({
       </div>
 
       {status === 'error' && (
-        <p className="text-[11px] text-rose-600 font-medium">{errorMsg}</p>
+        <div role="alert" className="space-y-1.5 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-[11.5px] text-rose-700">
+          <p className="font-medium">{errorMsg}</p>
+          <a
+            href={buildWhatsAppEnquiryUrl({
+              name,
+              phone,
+              course,
+              modeOrTime: preferredTime,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('Callback Form Fallback')}
+            className="inline-flex items-center gap-1 rounded bg-[#1faa53] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#178d43]"
+          >
+            Send on WhatsApp &rarr;
+          </a>
+        </div>
       )}
 
       <button

@@ -78,7 +78,7 @@ export async function saveLead(data: {
   pageUrl?: string;
   leadSource?: string;
   honeypot?: string;
-}): Promise<{ success: boolean; leadId?: string; error?: string }> {
+}): Promise<{ success: boolean; leadId?: string; error?: string; unavailable?: boolean }> {
   // 1. Spam Honeypot check
   if (data.honeypot && data.honeypot.trim() !== '') {
     return { success: true, leadId: 'filtered' };
@@ -115,35 +115,7 @@ export async function saveLead(data: {
   const cleanSource = data.leadSource || 'Website Form';
   const nowIso = new Date().toISOString();
 
-  // 3. Ensure DATABASE_URL is configured
-  if (!process.env.DATABASE_URL) {
-    console.error('[Leads] Fatal: DATABASE_URL is not configured. Rejecting submission to prevent unpersistent fallback data loss.');
-    return {
-      success: false,
-      error: 'Database service is currently unavailable. Please contact admissions on WhatsApp directly at +918970506004.',
-    };
-  }
-
-  // 4. Duplicate lead throttle check (same phone + same course within 2 minutes)
-  try {
-    const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000);
-    const existingRecent = await prisma.lead.findFirst({
-      where: {
-        phone: cleanPhone,
-        course: cleanCourse,
-        createdAt: { gte: twoMinutesAgo },
-      },
-    });
-
-    if (existingRecent) {
-      console.info(`[Leads] Duplicate submission suppressed for phone ${cleanPhone} (${cleanCourse}). Returning existing lead.`);
-      return { success: true, leadId: existingRecent.id };
-    }
-  } catch (checkErr) {
-    console.warn('[Leads] Duplicate check query error (proceeding with insert):', checkErr);
-  }
-
-  // 5. Permanent Storage: MySQL via Prisma
+  // 3. Permanent Storage: MySQL via Prisma (when DATABASE_URL is configured)
   const leadId = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
   const newLead: Lead = {
@@ -163,39 +135,66 @@ export async function saveLead(data: {
     createdAt: nowIso,
   };
 
-  try {
-    await prisma.lead.create({
-      data: {
-        id: leadId,
-        name: cleanName,
-        email: cleanEmail || null,
-        phone: cleanPhone,
-        course: cleanCourse,
-        learningMode: cleanMode,
-        preferredTime: cleanTime,
-        message: cleanMessage || null,
-        type: cleanType,
-        status: 'New',
-        pageUrl: cleanPageUrl || null,
-        leadSource: cleanSource,
-        notes: null,
-        createdAt: new Date(nowIso),
-      },
-    });
-  } catch (dbErr: unknown) {
-    const errorMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
-    console.error('[Leads] MySQL persistence error:', errorMsg);
-    return {
-      success: false,
-      error: 'Unable to record enquiry to the database. Please contact admissions on WhatsApp directly at +918970506004.',
-    };
+  let dbSaved = false;
+
+  if (process.env.DATABASE_URL?.trim()) {
+    // Duplicate lead throttle check (same phone + same course within 2 minutes)
+    try {
+      const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000);
+      const existingRecent = await prisma.lead.findFirst({
+        where: {
+          phone: cleanPhone,
+          course: cleanCourse,
+          createdAt: { gte: twoMinutesAgo },
+        },
+      });
+
+      if (existingRecent) {
+        console.info(`[Leads] Duplicate submission suppressed for phone ${cleanPhone} (${cleanCourse}). Returning existing lead.`);
+        return { success: true, leadId: existingRecent.id };
+      }
+    } catch (checkErr) {
+      console.warn('[Leads] Duplicate check query error (proceeding with insert):', checkErr);
+    }
+
+    try {
+      await prisma.lead.create({
+        data: {
+          id: leadId,
+          name: cleanName,
+          email: cleanEmail || null,
+          phone: cleanPhone,
+          course: cleanCourse,
+          learningMode: cleanMode,
+          preferredTime: cleanTime,
+          message: cleanMessage || null,
+          type: cleanType,
+          status: 'New',
+          pageUrl: cleanPageUrl || null,
+          leadSource: cleanSource,
+          notes: null,
+          createdAt: new Date(nowIso),
+        },
+      });
+      dbSaved = true;
+    } catch (dbErr: unknown) {
+      const errorMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
+      console.error('[Leads] MySQL persistence error (falling back to notification channels):', errorMsg);
+    }
+  } else {
+    console.warn('[Leads] DATABASE_URL not configured; attempting email/webhook delivery channels.');
   }
 
-  // 6. Dispatch Email Notifications (Isolated in try/catch; SMTP failure never fails lead creation)
-  try {
-    await notifyAdmissionsTeam(newLead);
-  } catch (notifErr) {
-    console.error('[Leads] Notification dispatch error (lead preserved in MySQL):', notifErr);
+  // 4. Dispatch Email / Webhook Notifications (succeeds if DB OR email OR webhook captures the enquiry)
+  const { emailSent, webhookSent } = await notifyAdmissionsTeam(newLead);
+
+  if (!dbSaved && !emailSent && !webhookSent) {
+    console.error('[Leads] Fatal: No lead storage or notification channel succeeded. Configure DATABASE_URL, SMTP_*, or LEAD_NOTIFICATION_WEBHOOK.');
+    return {
+      success: false,
+      unavailable: true,
+      error: 'Online booking is temporarily unable to reach our server. Tap below to send your enquiry directly on WhatsApp or call +91 89705 06004.',
+    };
   }
 
   return { success: true, leadId: newLead.id };
@@ -328,7 +327,10 @@ export async function migrateJsonLeadsToMySql(): Promise<{
   };
 }
 
-async function notifyAdmissionsTeam(lead: Lead) {
+async function notifyAdmissionsTeam(lead: Lead): Promise<{ emailSent: boolean; webhookSent: boolean }> {
+  let emailSent = false;
+  let webhookSent = false;
+
   // 1. Dispatch SMTP Email Notification to Admissions Team via Nodemailer
   try {
     const emailResult = await sendAdmissionsNotification({
@@ -345,7 +347,9 @@ async function notifyAdmissionsTeam(lead: Lead) {
       createdAt: lead.createdAt,
     });
 
-    if (emailResult.skipped) {
+    if (emailResult.success && !emailResult.skipped) {
+      emailSent = true;
+    } else if (emailResult.skipped) {
       console.warn(`[AdmissionsDesk] Email not sent – SMTP credentials missing for lead: ${lead.id} (${lead.name})`);
     } else if (!emailResult.success) {
       console.error(`[AdmissionsDesk] Email delivery failed for lead ${lead.id}:`, emailResult.error);
@@ -355,10 +359,10 @@ async function notifyAdmissionsTeam(lead: Lead) {
   }
 
   // 2. Optional Webhook dispatch (if configured by client)
-  const webhookUrl = process.env.LEAD_NOTIFICATION_WEBHOOK;
+  const webhookUrl = process.env.LEAD_NOTIFICATION_WEBHOOK?.trim();
   if (webhookUrl) {
     try {
-      await fetch(webhookUrl, {
+      const res = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -366,8 +370,11 @@ async function notifyAdmissionsTeam(lead: Lead) {
           lead,
         }),
       });
+      webhookSent = res.ok;
     } catch (e) {
       console.warn('Webhook notification dispatch failed:', e);
     }
   }
+
+  return { emailSent, webhookSent };
 }

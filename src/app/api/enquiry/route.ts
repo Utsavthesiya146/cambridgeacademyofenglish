@@ -23,7 +23,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (!result.success) {
-      return NextResponse.json({ success: false, error: result.error }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: result.error, unavailable: Boolean(result.unavailable) },
+        { status: result.unavailable ? 503 : 400 }
+      );
     }
 
     return NextResponse.json({

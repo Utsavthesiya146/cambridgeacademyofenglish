@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { trackFormSubmission, trackCourseEnquiry, trackWhatsAppClick } from '@/lib/analytics';
+import { buildWhatsAppEnquiryUrl } from '@/lib/counselling';
 
 interface EnquiryFormProps {
   initialCourse?: string;
@@ -258,8 +259,32 @@ export default function EnquiryForm({
         </div>
 
         {status === 'error' && (
-          <div role="alert" className="animate-fade-in rounded-xl border border-crimson-100 bg-crimson-50 p-3 text-[14px] text-crimson-700">
-            {errorMessage}
+          <div role="alert" className="animate-fade-in space-y-2.5 rounded-xl border border-crimson-100 bg-crimson-50 p-3.5 text-[13.5px] text-crimson-700">
+            <p>{errorMessage}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={buildWhatsAppEnquiryUrl({
+                  name: formData.name,
+                  phone: formData.phone,
+                  email: formData.email,
+                  course: formData.course,
+                  modeOrTime: formData.learningMode === 'Offline' ? 'Classroom' : 'Online',
+                  message: formData.message,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('Enquiry Form Fallback')}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1faa53] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#178d43]"
+              >
+                Send Enquiry on WhatsApp &rarr;
+              </a>
+              <a
+                href="tel:+918970506004"
+                className="inline-flex items-center rounded-lg border border-crimson-200 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-ink hover:bg-paper"
+              >
+                Call +91 89705 06004
+              </a>
+            </div>
           </div>
         )}
 
