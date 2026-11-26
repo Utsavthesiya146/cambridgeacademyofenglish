@@ -37,6 +37,13 @@ const ADMISSION = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
+const LEGAL = [
+  { label: 'Privacy policy', href: '/privacy-policy' },
+  { label: 'Terms & conditions', href: '/terms-conditions' },
+  { label: 'Refund policy', href: '/refund-policy' },
+  { label: 'Sitemap', href: '/sitemap' },
+];
+
 export default function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden bg-brand-950 text-brand-100">
@@ -149,25 +156,41 @@ export default function Footer() {
         </FooterCol>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-custom flex flex-col gap-4 py-6 text-[13px] text-brand-300 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {new Date().getFullYear()} {SITE.name}, Bangalore. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href="/privacy-policy" className="transition-colors hover:text-white">Privacy</Link>
-            <Link href="/terms-conditions" className="transition-colors hover:text-white">Terms</Link>
-            <Link href="/refund-policy" className="transition-colors hover:text-white">Refund policy</Link>
-            <Link href="/sitemap" className="transition-colors hover:text-white">Sitemap</Link>
-            <Link href="/admin/leads" className="transition-colors hover:text-white">Staff login</Link>
+      {/* Legal bar. The floating WhatsApp / back-to-top buttons dock above it
+          (data-fab-avoid), so every link here stays tappable. */}
+      <div data-fab-avoid className="border-t border-white/10 bg-black/15">
+        <div className="container-custom py-5 text-[13.5px] text-brand-200">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <nav aria-label="Legal" className="grid grid-cols-2 gap-x-3 gap-y-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-1">
+              {LEGAL.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="flex min-h-11 items-center rounded-lg px-3 font-medium transition-colors hover:bg-white/10 hover:text-white active:bg-white/15 max-sm:bg-white/[0.06] max-sm:ring-1 max-sm:ring-inset max-sm:ring-white/10"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <Link
+              href="/admin/leads"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gold-400/50 bg-gold-500/10 px-5 font-semibold text-gold-300 transition-colors hover:border-gold-300 hover:bg-gold-500/20 hover:text-white sm:shrink-0"
+            >
+              <Icon name="lock" className="h-4 w-4" /> Staff login
+            </Link>
+          </div>
+          <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] text-brand-300 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} {SITE.name}, Bangalore. All rights reserved.
+            </p>
             <a
               href="https://webhostingbaba.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 transition-colors hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2.5 self-start transition-colors hover:text-white sm:self-auto"
             >
               Designed &amp; Developed by
-              <img src="/images/hosting-baba-logo.png" alt="HostingBaba" className="h-6 w-auto rounded bg-white px-1.5 py-0.5" />
+              <img src="/images/hosting-baba-logo.png" alt="HostingBaba" className="h-7 w-auto rounded bg-white px-1.5 py-0.5" />
             </a>
           </div>
         </div>

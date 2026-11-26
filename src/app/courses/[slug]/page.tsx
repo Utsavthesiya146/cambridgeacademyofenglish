@@ -297,7 +297,7 @@ export default async function CourseDetailPage({
                   </div>
                 </div>
                 <div className="relative overflow-hidden rounded-2xl bg-brand-950 p-6 text-white md:col-span-2">
-                  <Laurel className="absolute -bottom-6 -right-4 h-44 w-auto text-gold-400/15" flip />
+                  <Laurel className="absolute -bottom-6 -right-4 h-44 w-auto opacity-35" flip />
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-gold-300">Included</p>
                   <ul className="relative mt-4 space-y-3">
                     {course.benefits.map((b) => (

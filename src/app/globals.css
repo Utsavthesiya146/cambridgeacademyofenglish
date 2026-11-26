@@ -311,6 +311,33 @@
 }
 @utility kenburns { animation: kenburns 14s var(--ease-soft) both; }
 
+/* ---------- Home hero on phones / tablets ----------
+   Woven Cambridge-blue book cloth (a rendered, seamless weave tile) lit by a
+   warm window light from the top right and a cool fill from the left. */
+.hero-cloth {
+  background-color: #2b3990;
+  background-image:
+    radial-gradient(95% 34% at 92% 6%, rgb(255 232 180 / 0.34), transparent 72%),
+    radial-gradient(85% 30% at -5% 46%, rgb(126 156 255 / 0.30), transparent 72%),
+    radial-gradient(70% 22% at 100% 78%, rgb(210 35 42 / 0.16), transparent 75%),
+    linear-gradient(180deg, transparent 72%, rgb(20 28 73 / 0.55) 100%),
+    url("/images/decor/bookcloth.webp"),
+    linear-gradient(168deg, #26327f 0%, #2b3990 34%, #3649b0 66%, #27337f 100%);
+  background-size: auto, auto, auto, auto, 232px 232px, auto;
+  background-blend-mode: screen, screen, screen, normal, soft-light, normal;
+}
+
+/* Gold-foil frame around the hero video card */
+.gold-frame {
+  background:
+    linear-gradient(135deg, #f6e2a8 0%, #c9a45c 22%, #8c6f33 40%, #f3dc9a 55%, #b08d45 74%, #f6e2a8 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(60 40 10 / 0.45),
+    0 22px 44px -18px rgb(8 12 40 / 0.75),
+    0 0 0 1px rgb(60 40 10 / 0.25);
+}
+
 /* ---------- Page backdrop ----------
    A fixed, page-themed colour wash with a dot pattern and slowly drifting
    blobs. Sections without their own background let it show through, so no

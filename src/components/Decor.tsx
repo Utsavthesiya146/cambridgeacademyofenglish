@@ -71,29 +71,21 @@ export function Rings({ className = '' }: P) {
 
 /** Laurel branch, echoing the wreath in the academy's crest. */
 export function Laurel({ className = '', flip = false }: P & { flip?: boolean }) {
-  const leaves = Array.from({ length: 8 });
+  // Embossed gold-foil render (real leaf shapes, midrib, veins, berries).
+  // Strength is set with an opacity-* class on the element.
   return (
-    <svg
+    <img
       aria-hidden="true"
-      viewBox="0 0 120 260"
-      fill="currentColor"
-      className={`pointer-events-none ${className}`}
+      alt=""
+      src="/images/decor/laurel-gold.webp"
+      width={560}
+      height={1160}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className={`pointer-events-none select-none ${className}`}
       style={flip ? { transform: 'scaleX(-1)' } : undefined}
-    >
-      <path d="M92 252C40 210 22 140 40 60" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      {leaves.map((_, i) => {
-        const t = i / (leaves.length - 1);
-        const y = 236 - t * 172;
-        const x = 84 - Math.sin(t * 1.6) * 44 - t * 6;
-        const rot = -35 - t * 25;
-        return (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-            <path d="M0 0c10-14 30-18 42-12C32 2 14 8 0 0z" />
-            <path d="M0 0c-4-16 4-34 16-40 2 14-4 32-16 40z" opacity=".85" />
-          </g>
-        );
-      })}
-    </svg>
+    />
   );
 }
 
@@ -119,10 +111,10 @@ export function Stripes({ className = '', id = 'stripes' }: P) {
 /** Tri-colour brand rule — blue, crimson, gold, as in the logo. */
 export function BrandRule({ className = '' }: P) {
   return (
-    <div aria-hidden="true" className={`flex h-1 overflow-hidden rounded-full ${className}`}>
+    <span aria-hidden="true" className={`flex h-1 overflow-hidden rounded-full ${className}`}>
       <span className="w-1/2 bg-brand-600" />
       <span className="w-1/4 bg-crimson-600" />
       <span className="w-1/4 bg-gold-500" />
-    </div>
+    </span>
   );
 }

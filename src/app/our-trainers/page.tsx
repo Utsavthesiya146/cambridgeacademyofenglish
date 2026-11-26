@@ -138,7 +138,7 @@ export default function TrainersPage() {
         <div className="container-custom">
           <div className="relative overflow-hidden rounded-[32px] p-8 text-white sm:p-12" style={{ background: themeGradient(theme) }}>
             <Waves className="inset-0 h-full w-full text-white/10" />
-            <Laurel className="absolute -bottom-8 right-6 h-60 w-auto text-white/10" flip />
+            <Laurel className="absolute -bottom-8 right-6 h-60 w-auto opacity-30" flip />
             <div className="relative grid gap-6 md:grid-cols-3 md:items-center">
               <div className="md:col-span-2">
                 <h2 className="text-3xl font-bold leading-tight">Meet a trainer before you join.</h2>

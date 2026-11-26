@@ -14,6 +14,7 @@ import {
   CampusVideo,
   CounsellingButton,
   HeroVideo,
+  HeroVideoCard,
   LiquidEdge,
   type CourseCategory,
   type FinderCourse,
@@ -137,19 +138,20 @@ export default function HomePage() {
       <FAQSchema items={FAQS} />
 
       {/* ════════════════════ HERO ════════════════════ */}
-      <section className="relative isolate overflow-hidden bg-brand-950 text-white">
+      <section className="relative isolate overflow-hidden bg-brand-700 text-white lg:bg-brand-950">
         <HeroVideo />
         {/* Extra scrim on phones/tablets, where the text spans the full width */}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(13_19_51/0.55)_0%,rgb(13_19_51/0.35)_45%,rgb(13_19_51/0.7)_100%)] lg:hidden" />
         {/* Readability scrim: dense behind the headline, open on the right so the video shows */}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(13_19_51/0.92)_0%,rgb(13_19_51/0.8)_38%,rgb(28_38_97/0.45)_68%,rgb(13_19_51/0.55)_100%)]" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_15%_40%,rgb(43_57_144/0.35),transparent_70%)] mix-blend-screen" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-950/90 to-transparent" />
-        <LineGrid className="inset-0 -z-10 h-full w-full text-white/[0.06]" id="hero-grid" />
-        <Glow className="-left-32 top-10 -z-10 h-[420px] w-[420px] animate-float-slow bg-brand-500/30" />
-        <Glow className="-right-24 bottom-0 -z-10 h-[380px] w-[380px] animate-float bg-crimson-600/25" />
-        <Glow className="right-1/3 -top-24 -z-10 h-64 w-64 bg-gold-500/20" />
-        <Laurel className="absolute -bottom-10 left-[46%] -z-10 hidden h-[340px] w-auto text-gold-500/10 lg:block" />
+        <div className="absolute inset-0 -z-10 hidden lg:block bg-[linear-gradient(100deg,rgb(13_19_51/0.92)_0%,rgb(13_19_51/0.8)_38%,rgb(28_38_97/0.45)_68%,rgb(13_19_51/0.55)_100%)]" />
+        <div className="absolute inset-0 -z-10 hidden bg-[radial-gradient(80%_60%_at_15%_40%,rgb(43_57_144/0.35),transparent_70%)] mix-blend-screen lg:block" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-40 bg-gradient-to-t from-brand-950/90 to-transparent lg:block" />
+        <LineGrid className="inset-0 -z-10 hidden h-full w-full text-white/[0.06] lg:block" id="hero-grid" />
+        <Glow className="-left-32 top-10 -z-10 hidden h-[420px] w-[420px] animate-float-slow bg-brand-500/30 lg:block" />
+        <Glow className="-right-24 bottom-0 -z-10 hidden h-[380px] w-[380px] animate-float bg-crimson-600/25 lg:block" />
+        <Glow className="right-1/3 -top-24 -z-10 hidden h-64 w-64 bg-gold-500/20 lg:block" />
+        <Laurel className="absolute -bottom-10 left-[46%] -z-10 hidden h-[340px] w-auto opacity-30 lg:block" />
+        {/* Phones / tablets: gold laurel pressed into the cloth, clear of the headline */}
+        <Laurel className="absolute -right-16 top-[38%] -z-10 h-[460px] w-auto opacity-[0.22] lg:hidden" flip />
 
         <div className="container-custom grid gap-12 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-28 lg:pt-24">
           <div className="lg:col-span-7">
@@ -168,7 +170,10 @@ export default function HomePage() {
               <BrandRule className="w-10 shrink-0" />
               {SITE.years} Years of Excellence in English Language Training
             </p>
-            <p className="fade-in-up stagger-2 mt-4 max-w-xl text-[16.5px] leading-relaxed text-brand-100/90">
+            <div className="fade-in-up stagger-2 mt-7 lg:hidden">
+              <HeroVideoCard />
+            </div>
+            <p className="fade-in-up stagger-2 mt-6 max-w-xl text-[16.5px] leading-relaxed text-brand-50 lg:mt-4 lg:text-brand-100/90">
               Transforming communication skills through expert-led training, internationally aligned programmes and
               personalised learning.
             </p>
@@ -385,7 +390,7 @@ export default function HomePage() {
       <section className="section relative overflow-hidden text-white" style={{ background: 'linear-gradient(135deg,#0b4b4e 0%,#141c49 55%,#0d1333 100%)' }}>
         <LineGrid className="inset-0 h-full w-full text-white/[0.05]" id="intl-grid" />
         <Glow className="-left-20 bottom-0 h-80 w-80 animate-float-slow bg-teal-400/20" />
-        <Laurel className="absolute -right-6 top-6 h-72 w-auto text-gold-400/10" flip />
+        <Laurel className="absolute -right-6 top-6 hidden h-80 w-auto opacity-45 sm:block lg:-right-2 lg:top-8 lg:h-[420px] lg:opacity-50" flip />
         <div className="container-custom relative grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6" data-reveal="left">
             <p className="eyebrow eyebrow-light">International students</p>
@@ -394,7 +399,9 @@ export default function HomePage() {
               Our Diploma, Advanced Diploma and Master Diploma programmes are built for international learners. We
               provide an admission letter for your student visa and help you find accommodation before you arrive.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="relative mt-8 flex flex-wrap gap-3">
+              {/* Phones: the gold laurel sits in the free space beside the buttons */}
+              <Laurel className="absolute -bottom-4 -right-1 h-40 w-auto opacity-90 sm:hidden" flip />
               <Link href="/courses/diploma-in-english-language" className="btn-gold">
                 Diploma programmes <Icon name="arrow-right" className="h-4 w-4" />
               </Link>

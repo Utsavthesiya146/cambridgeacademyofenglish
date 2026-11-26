@@ -52,7 +52,7 @@ export default function PageHero({
         style={{ background: theme.to }}
       />
       <Rings className="-bottom-40 -left-40 -z-10 h-[30rem] w-[30rem] animate-spin-slow text-white/[0.07]" />
-      <Laurel className="absolute -bottom-8 right-[6%] -z-10 hidden h-64 w-auto text-white/[0.07] md:block" flip />
+      <Laurel className="absolute -bottom-8 right-[6%] -z-10 hidden h-64 w-auto opacity-25 md:block" flip />
 
       <div className={`container-custom pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 ${center ? 'text-center' : ''}`}>
         {crumbs.length > 0 && (

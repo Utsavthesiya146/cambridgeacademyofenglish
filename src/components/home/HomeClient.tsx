@@ -664,8 +664,9 @@ export function CounsellingButton({
 
 /* ─────────────────────────── Hero background video ─────────────────────────── */
 
+/** `null` until mounted, so nothing media-dependent loads on the wrong layout. */
 function useMedia(query: string) {
-  const [match, setMatch] = useState(false);
+  const [match, setMatch] = useState<boolean | null>(null);
   useEffect(() => {
     const m = window.matchMedia(query);
     const on = () => setMatch(m.matches);
@@ -708,34 +709,39 @@ function LoopVideo({ className = '' }: { className?: string }) {
 }
 
 /**
- * Hero background. Desktop (≥1024px, close to 16:9): the video fills the hero.
- * Narrower screens: a soft blurred wash only — the video itself is shown whole
- * inside <HeroVideoCard /> so nothing is cropped.
+ * Hero background.
+ * Desktop (≥1024px, close to 16:9): the video fills the hero.
+ * Phones and tablets: the hero is tall and narrow, so a full-bleed video would
+ * be cropped to a thin strip. There the background is woven Cambridge-blue
+ * book cloth with soft light, and the video is shown whole in <HeroVideoCard />.
  */
 export function HeroVideo() {
+  const desktop = useMedia('(min-width: 1024px)');
   const reduce = useMedia('(prefers-reduced-motion: reduce)');
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
-      <img src="/images/hero-classroom.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-      {!reduce && (
-        <div className="animate-hero-drift absolute inset-0">
-          <LoopVideo className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-      )}
+      <div className="hero-cloth absolute inset-0 lg:hidden" />
+      <div className="absolute inset-0 hidden lg:block">
+        <img src="/images/hero-classroom.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        {desktop === true && reduce === false && (
+          <div className="animate-hero-drift absolute inset-0">
+            <LoopVideo className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-/** Framed, fully visible 16:9 video for phones and tablets. */
+/** Gold-framed, fully visible 16:9 video for phones and tablets. */
 export function HeroVideoCard() {
   const desktop = useMedia('(min-width: 1024px)');
   const reduce = useMedia('(prefers-reduced-motion: reduce)');
-  if (desktop) return null;
   return (
-    <div className="liquid-glass relative overflow-hidden rounded-[26px] p-1.5 lg:hidden">
-      <div className="relative aspect-video overflow-hidden rounded-[20px] bg-brand-950">
-        <img src="/images/hero-classroom.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        {!reduce && <LoopVideo className="absolute inset-0 h-full w-full object-cover" />}
+    <div className="gold-frame relative mx-auto w-full max-w-[640px] rounded-[22px] p-[5px] lg:hidden">
+      <div className="relative aspect-video overflow-hidden rounded-[17px] bg-brand-900">
+        <img src="/images/hero-classroom.jpg" alt="Students in class at Cambridge Academy of English" className="absolute inset-0 h-full w-full object-cover" />
+        {desktop === false && reduce === false && <LoopVideo className="absolute inset-0 h-full w-full object-cover" />}
         <span className="liquid-glass liquid-glass-dark absolute bottom-3 left-3 rounded-full px-3 py-1 text-[11.5px] font-semibold text-white">
           Inside our classrooms
         </span>

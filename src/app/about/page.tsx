@@ -96,8 +96,8 @@ export default function AboutPage() {
       {/* Vision & mission */}
       <section className="relative overflow-hidden bg-brand-950 py-16 text-white md:py-24">
         <Waves className="inset-0 h-full w-full text-white/[0.06]" />
-        <Laurel className="absolute -left-6 bottom-0 h-72 w-auto text-gold-400/10" />
-        <Laurel className="absolute -right-6 bottom-0 h-72 w-auto text-gold-400/10" flip />
+        <Laurel className="absolute -left-6 bottom-0 h-72 w-auto opacity-30" />
+        <Laurel className="absolute -right-6 bottom-0 h-72 w-auto opacity-30" flip />
         <div className="container-custom relative grid gap-6 md:grid-cols-2">
           {[
             { k: 'Our vision', t: 'To be India’s premier language training institute, recognised globally for transforming lives through communicative excellence, fostering cultural understanding, and enabling students to achieve their academic and professional goals on a global stage.' },

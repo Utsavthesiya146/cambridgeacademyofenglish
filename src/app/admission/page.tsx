@@ -89,7 +89,7 @@ export default function AdmissionPage() {
             return (
               <Link key={f.href} href={f.href} className="group relative overflow-hidden rounded-[28px] p-8 text-white shadow-(--shadow-lift) sm:p-10" style={{ background: themeGradient(t) }} data-reveal data-reveal-delay={i * 120}>
                 <Waves className="inset-0 h-full w-full text-white/10" />
-                <Laurel className="absolute -bottom-6 -right-2 h-48 w-auto text-white/10" flip />
+                <Laurel className="absolute -bottom-6 -right-2 h-48 w-auto opacity-30" flip />
                 <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white/15 backdrop-blur">
                   <Icon name={f.icon} className="h-6 w-6" />
                 </span>
